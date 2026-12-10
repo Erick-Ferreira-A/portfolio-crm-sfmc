@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case 01 — Report diário de warm-up por provedor (multi-BU) | Erick Ferreira Aleixo</title>
+  <meta name="description" content="Report automatizado de warm-up multi-BU no Salesforce Marketing Cloud: leitura diária de D−1 por provedor (Gmail, Microsoft e Outros) com Data Views, SQL, HTML e AMPscript." />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Voltar para a página inicial">
+        <span class="brand-mark" aria-hidden="true">EA</span>
+        <span>
+          Erick Ferreira Aleixo
+          <span class="brand-sub">CRM Tech · Salesforce Marketing Cloud</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegação entre páginas">
+        <a class="nav-link" href="../index.html">Início</a>
+        <a class="nav-link" href="01-warmup-report.html" aria-current="page">Case 01</a>
+        <a class="nav-link" href="02-faixas-engajamento.html">Case 02</a>
+        <a class="nav-link" href="03-monitor-optin-whatsapp.html">Case 03</a>
+        <a class="nav-link" href="04-grupo-controle-convite.html">Case 04</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" title="Alternar tema claro e escuro">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-label">Escuro</span>
+        </button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-mobile" aria-label="Abrir menu de navegação">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav-mobile" id="nav-mobile" aria-label="Navegação mobile">
+      <ul class="nav-mobile-list">
+        <li><a href="../index.html">← Página inicial</a></li>
+        <li><a href="01-warmup-report.html">01 · Report de warm-up (multi-BU)</a></li>
+        <li><a href="02-faixas-engajamento.html">02 · Faixas de engajamento (22+1 BUs)</a></li>
+        <li><a href="03-monitor-optin-whatsapp.html">03 · Monitor HTTP 400 WhatsApp (8 BUs)</a></li>
+        <li><a href="04-grupo-controle-convite.html">04 · Grupo controle (12 BUs)</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo-principal">
+    <!-- Cabeçalho do Case -->
+    <section class="case-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Caminho de navegação">
+          <a href="../index.html">Início</a>
+          <span aria-hidden="true">/</span>
+          <a href="../index.html#cases">Cases</a>
+          <span aria-hidden="true">/</span>
+          <span>Case 01</span>
+        </nav>
+
+        <div class="hero-role" style="margin-bottom: 12px;">
+          <span class="case-num">CASE 01</span>
+          <span class="badge badge--positive">Multi-BU · Diário às 09h09 BRT</span>
+        </div>
+
+        <h1>Report automatizado de warm-up por provedor (multi-BU)</h1>
+        <p class="case-subtitle">
+          Arquitetura replicável multi-BU que entrega leitura diária de volume, rejeições e
+          engajamento por provedor, documentada em produção em duas verticais simultâneas.
+        </p>
+
+        <div class="meta-grid" aria-label="Ficha técnica do projeto">
+          <div class="meta-item">
+            <span class="meta-label">Setor &amp; Escala</span>
+            <span class="meta-value">Grande locadora de veículos · Operação multi-BU (2 verticais documentadas)</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Módulos SFMC</span>
+            <span class="meta-value">Automation Studio, Data Views, DEs e Content Builder</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Stack Técnica</span>
+            <span class="meta-value">SQL, HTML e AMPscript</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Cadência &amp; Corte</span>
+            <span class="meta-value">Diário às 09h09 (Brasília), com dados de D−1</span>
+          </div>
+        </div>
+
+        <div class="chips" style="margin-top: 16px;" aria-label="Competências de CRM Pleno demonstradas">
+          <span class="chip">Entregabilidade</span>
+          <span class="chip">SQL de tracking</span>
+          <span class="chip">Desenho de indicadores</span>
+          <span class="chip">Automação de relatoria</span>
+          <span class="chip">Governança multi-BU</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Topo: Problema, Solução e Principal Resultado Confirmado -->
+    <section class="section" aria-label="Resumo executivo do case">
+      <div class="container">
+        <div class="exec-grid">
+          <article class="exec-card exec-card--problem">
+            <span class="exec-card-label">01 · Problema</span>
+            <h2 class="exec-headline">Aquecimento simultâneo sem leitura unificada por provedor</h2>
+            <ul class="exec-bullets">
+              <li>Verticais rodando warm-up ao mesmo tempo sem visão diária consolidada de saúde de envio.</li>
+              <li>Dificuldade para diferenciar um dia sem disparo de uma falha real antes de escalar volume.</li>
+            </ul>
+          </article>
+
+          <article class="exec-card exec-card--solution">
+            <span class="exec-card-label">02 · Solução</span>
+            <h2 class="exec-headline">Report diário automatizado e replicável em arquitetura multi-BU</h2>
+            <ul class="exec-bullets">
+              <li>3 Query Activities sobre Data Views (<code>_Sent</code>, <code>_Job</code> e eventos em D−1 BRT) isoladas por BU.</li>
+              <li>E-mail operacional em HTML + AMPscript às 09h09 com cartões de Gmail, Microsoft e Outros e limiares de leitura.</li>
+            </ul>
+          </article>
+
+          <article class="exec-card exec-card--result">
+            <span class="exec-card-label">03 · Resultado confirmado</span>
+            <span class="exec-highlight num">~70 mil envios/dia acompanhados nas duas verticais ativas</span>
+            <ul class="exec-bullets">
+              <li>Recorrência diária confirmada nas duas BUs (2 reports por dia).</li>
+              <li>Sinalizou <strong>atenção em Gmail</strong> na Vertical A (6,00% abertura, 0 bounce) vs. 31,60% na Vertical B; Microsoft entre <strong>38,30% e 45,55%</strong> (bounce 0,0%–0,1%).</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Corpo técnico detalhado -->
+    <div class="case-body">
+      <div class="container case-stack">
+        <!-- Decisões Técnicas -->
+        <section class="case-section" aria-labelledby="sec-decisoes">
+          <div class="case-section-head">
+            <span class="case-section-num">01</span>
+            <h2 id="sec-decisoes">Diagnóstico e decisões técnicas e estratégicas</h2>
+          </div>
+
+          <p>
+            A referência anterior já calculava D−1 e agrupava pelo nome da peça. A adaptação para as
+            duas verticais foi estruturada para eliminar ruídos de interpretação comuns em rotinas
+            de aquecimento:
+          </p>
+
+          <ul>
+            <li><strong>Isolamento por Business Unit:</strong> apuração e disparo foram separados em cada BU, mantendo o mesmo desenho operacional nas duas verticais.</li>
+            <li><strong>Padronização de janela em Brasília:</strong> conversão explícita do fuso CST do SFMC para BRT (D−1), evitando mistura de dias nas viradas de madrugada.</li>
+            <li><strong>Classificação resiliente de peças:</strong> as consultas aceitam variações de grafia do warm-up, excluem o próprio report do universo medido e exigem marcadores de provedor no nome da peça.</li>
+            <li><strong>Apoio direto à decisão de envio:</strong> a versão atual acrescenta notas de interpretação dos denominadores, ressalvas de tracking e aviso quando a amostra tem menos de 100 envios — evitando escalar ou travar volume com base em leituras distorcidas.</li>
+          </ul>
+        </section>
+
+        <!-- Fluxo Ponta a Ponta + DEs -->
+        <section class="case-section" aria-labelledby="sec-fluxo">
+          <div class="case-section-head">
+            <span class="case-section-num">02</span>
+            <h2 id="sec-fluxo">Fluxo ponta a ponta e estrutura de dados</h2>
+          </div>
+
+          <p>
+            No Automation Studio, três Query Activities executam em sequência antes da atividade de
+            envio em cada BU. O corte do e-mail é estritamente diário; comparações históricas entre
+            dias exigem cruzar mensagens anteriores ou outra fonte persistida.
+          </p>
+
+          <!-- Diagrama responsivo fiel ao Mermaid do material -->
+          <div class="flow-shell" role="region" aria-label="Diagrama de fluxo do report de warm-up">
+            <div class="flow-caption">
+              <span><strong>Fluxo operacional por BU</strong> (horizontal no desktop, vertical no celular)</span>
+              <span class="badge badge--neutral">4 etapas em sequência · 09h09 BRT</span>
+            </div>
+
+            <div class="flow-stages">
+              <div class="flow-stage">
+                <div class="flow-node flow-node--input">
+                  <span class="flow-node-tag">Entrada 1</span>
+                  <span class="flow-node-title">_Sent e _Job por BU</span>
+                  <span class="flow-node-sub">Identificação das peças de warm-up</span>
+                </div>
+                <div class="flow-node flow-node--input">
+                  <span class="flow-node-tag">Entrada 2</span>
+                  <span class="flow-node-title">Data Views de eventos</span>
+                  <span class="flow-node-sub">_Bounce, _Open, _Click, _Unsubscribe, _Complaint</span>
+                </div>
+                <div class="flow-node flow-node--input">
+                  <span class="flow-node-tag">Entrada 3</span>
+                  <span class="flow-node-title">Lista interna de destinatários</span>
+                  <span class="flow-node-sub">Cadastro manual operacional</span>
+                </div>
+              </div>
+
+              <div class="flow-arrow" aria-hidden="true"></div>
+
+              <div class="flow-stage">
+                <div class="flow-node flow-node--data">
+                  <span class="flow-node-tag">Query 1</span>
+                  <span class="flow-node-title">Envios de D−1 em Brasília</span>
+                  <span class="flow-node-sub">Conversão CST → BRT por nome da peça</span>
+                </div>
+                <div class="flow-node flow-node--data">
+                  <span class="flow-node-tag">Query 2</span>
+                  <span class="flow-node-title">Agregação por chave de envio</span>
+                  <span class="flow-node-sub">JobID + ListID + BatchID + SubscriberID</span>
+                </div>
+                <div class="flow-node flow-node--data">
+                  <span class="flow-node-tag">Query 3</span>
+                  <span class="flow-node-title">DE operacional de envio</span>
+                  <span class="flow-node-sub">Normalização da audiência interna</span>
+                </div>
+              </div>
+
+              <div class="flow-arrow" aria-hidden="true"></div>
+
+              <div class="flow-stage">
+                <div class="flow-node flow-node--data">
+                  <span class="flow-node-tag">Consolidação</span>
+                  <span class="flow-node-title">DE de KPIs por provedor</span>
+                  <span class="flow-node-sub">1 linha por grupo: Gmail, Microsoft e Outros</span>
+                </div>
+              </div>
+
+              <div class="flow-arrow" aria-hidden="true"></div>
+
+              <div class="flow-stage">
+                <div class="flow-node flow-node--decision">
+                  <span class="flow-node-tag">Content Builder</span>
+                  <span class="flow-node-title">E-mail HTML e AMPscript</span>
+                  <span class="flow-node-sub">Cartões, limiares e guia de leitura</span>
+                </div>
+              </div>
+
+              <div class="flow-arrow" aria-hidden="true"></div>
+
+              <div class="flow-stage">
+                <div class="flow-node flow-node--output">
+                  <span class="flow-node-tag">Entrega</span>
+                  <span class="flow-node-title">Um report por vertical</span>
+                  <span class="flow-node-sub">Disparo operacional diário isolado</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">DE sanitizada</th>
+                  <th scope="col">Papel e estrutura</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>DE_Warmup_Envios</code></td>
+                  <td>Chave técnica composta (<code>JobID + ListID + BatchID + SubscriberID</code>), dia analisado, provedor e nome da peça.</td>
+                </tr>
+                <tr>
+                  <td><code>DE_Warmup_KPIs</code></td>
+                  <td>Uma linha por provedor no dia, com enviados, entregues estimados, categorias de bounce, eventos de engajamento e taxas.</td>
+                </tr>
+                <tr>
+                  <td><code>DE_Warmup_Destinatarios</code> e <code>DE_Warmup_Envio</code></td>
+                  <td>Cadastro interno manual e audiência normalizada preparada para a definição de envio operacional.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Verificações, Governança e Confiabilidade -->
+        <section class="case-section" aria-labelledby="sec-qa">
+          <div class="case-section-head">
+            <span class="case-section-num">03</span>
+            <h2 id="sec-qa">Verificações, governança e regras de leitura</h2>
+          </div>
+
+          <div class="two-col">
+            <div class="panel">
+              <h3 class="panel-title">Integridade de cálculo e estados</h3>
+              <ul>
+                <li><strong>Três grupos sempre visíveis:</strong> Gmail, Microsoft e Outros aparecem mesmo sem envios, distinguindo ausência de disparo de falha de coleta.</li>
+                <li><strong>Denominadores consistentes:</strong> bounce divide por <em>enviados</em>; abertura, clique, descadastro e complaint dividem por <em>entregues estimados</em> (<code>enviados − bounces</code>).</li>
+                <li><strong>Proteção contra divisão por zero:</strong> com zero entregas, o e-mail exibe travessão (<code>—</code>) nas taxas sem denominador.</li>
+                <li><strong>Taxonomia completa de rejeições:</strong> separa <em>block</em>, <em>hard</em>, <em>soft</em>, <em>técnico/outros</em>, <em>desconhecido</em> e <em>não classificado</em>.</li>
+                <li><strong>Classificação operacional:</strong> envio interno desvinculado de inscrição comercial.</li>
+              </ul>
+            </div>
+
+            <div class="panel">
+              <h3 class="panel-title">Limiares internos e limites de tracking</h3>
+              <ul>
+                <li><strong>Referência de estado:</strong> <code>bounce ≥ 5%</code> marca estado <em>crítico</em>; <code>bounce entre 4,5% e 5%</code> ou <code>abertura ≤ 15%</code> marca estado de <em>atenção</em>.</li>
+                <li><strong>Amostra reduzida:</strong> alerta visual para grupos com menos de 100 envios no dia.</li>
+                <li><strong>Agrupamento por nome da peça:</strong> não representa classificação individual pelo domínio do destinatário.</li>
+                <li><strong>Ressalvas de mensuração:</strong> entregues são estimativa baseada em tracking de bounce (não comprovam chegada à caixa de entrada); aberturas podem incluir mecanismos automáticos de privacidade; eventos tardios podem alterar a foto de D−1.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- SQL Sanitizado -->
+        <section class="case-section" aria-labelledby="sec-sql">
+          <div class="case-section-head">
+            <span class="case-section-num">04</span>
+            <h2 id="sec-sql">Trecho SQL sanitizado (consolidação por provedor)</h2>
+          </div>
+
+          <p>
+            Cada Data View de evento é agregada antes da junção pela chave composta
+            <code>JobID + ListID + BatchID + SubscriberID</code>, evitando multiplicação de linhas e
+            preservando a unicidade por envio e destinatário. A versão integral aplica o mesmo padrão
+            a <code>_Open</code>, <code>_Click</code>, <code>_Unsubscribe</code> e <code>_Complaint</code>.
+          </p>
+
+          <div class="code-card">
+            <div class="code-header">
+              <span class="code-label">SQL · SFMC Query Activity (trecho sanitizado)</span>
+              <button type="button" class="copy-btn" data-copy-sql>Copiar SQL</button>
+            </div>
+            <pre class="code-pre"><code class="language-sql">SELECT
+    e.Provedor,
+    COUNT(e.SubscriberID) AS Enviados,
+    COUNT(e.SubscriberID) - SUM(COALESCE(b.Flag, 0)) AS EntreguesEstimados,
+    SUM(COALESCE(b.Flag, 0)) AS Bounces,
+    CAST(
+        COALESCE(1.0 * SUM(COALESCE(b.Flag, 0)) / NULLIF(COUNT(e.SubscriberID), 0), 0)
+        AS DECIMAL(18, 6)
+    ) AS TaxaBounce
+FROM [DE_Warmup_Envios] AS e
+LEFT JOIN (
+    SELECT
+        JobID,
+        ListID,
+        BatchID,
+        SubscriberID,
+        1 AS Flag
+    FROM _Bounce
+    WHERE EventDate &gt;= DATEADD(hour, -3, CAST(
+        CAST(DATEADD(day, -1, DATEADD(hour, 3, GETDATE())) AS DATE) AS DATETIME
+    ))
+    GROUP BY
+        JobID,
+        ListID,
+        BatchID,
+        SubscriberID
+) AS b
+    ON b.JobID = e.JobID
+    AND b.ListID = e.ListID
+    AND b.BatchID = e.BatchID
+    AND b.SubscriberID = e.SubscriberID
+GROUP BY
+    e.Provedor</code></pre>
+          </div>
+        </section>
+
+        <!-- Evidência Visual -->
+        <section class="case-section" aria-labelledby="sec-evidencia">
+          <div class="case-section-head">
+            <span class="case-section-num">05</span>
+            <h2 id="sec-evidencia">Evidência visual sanitizada</h2>
+          </div>
+
+          <figure class="evidence-card" style="margin: 0;">
+            <div class="evidence-bar">
+              <div class="evidence-meta">
+                <span>Report diário renderizado em produção (Vertical A)</span>
+                <span class="badge badge--positive">Produção · Sanitizado</span>
+              </div>
+              <button
+                type="button"
+                class="btn btn--secondary btn--sm"
+                data-lightbox-src="../assets/img/warmup-email.png"
+                data-lightbox-alt="Report de warm-up de produção com elementos de identificação removidos"
+                data-lightbox-title="Case 01 — Report diário de warm-up (Vertical A)"
+                data-lightbox-caption="Report diário de produção, com leitura de volume e saúde por provedor na Vertical A. Elementos de identificação removidos."
+              >
+                Ampliar evidência
+              </button>
+            </div>
+
+            <div class="evidence-stage">
+              <button
+                type="button"
+                class="evidence-trigger"
+                data-lightbox-src="../assets/img/warmup-email.png"
+                data-lightbox-alt="Report de warm-up de produção com elementos de identificação removidos"
+                data-lightbox-title="Case 01 — Report diário de warm-up (Vertical A)"
+                data-lightbox-caption="Report diário de produção, com leitura de volume e saúde por provedor na Vertical A. Elementos de identificação removidos."
+                aria-label="Abrir report de warm-up em visualização ampliada"
+              >
+                <img
+                  class="evidence-img evidence-img--tall"
+                  src="../assets/img/warmup-email.png"
+                  alt="Report de warm-up de produção com elementos de identificação removidos"
+                  width="800"
+                  height="2240"
+                />
+              </button>
+            </div>
+
+            <figcaption class="evidence-caption">
+              <strong>Legenda:</strong> Report diário de produção, com leitura de volume e saúde por
+              provedor na Vertical A (cartões Gmail em estado de atenção, Microsoft dentro da
+              referência, Outros sem envios e bloco de interpretação dos denominadores).
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- Resultados, Lacunas e Evolução -->
+        <section class="case-section" aria-labelledby="sec-resultados">
+          <div class="case-section-head">
+            <span class="case-section-num">06</span>
+            <h2 id="sec-resultados">Indicadores confirmados, limites da evidência e evolução</h2>
+          </div>
+
+          <p>
+            Nas execuções mais recentes conferidas, as duas verticais somaram <strong>cerca de 70 mil
+            envios identificados no dia</strong> (com ordem de grandeza consistente nos dias
+            anteriores). A localização de dois reports por data e as agendas ativas nas duas BUs
+            confirmam a recorrência operacional. Uma planilha histórica anterior registrava outro
+            período e população (9,30% de aberturas e 0,37% de cliques no total), não comparável
+            diretamente ao recorte atual.
+          </p>
+
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Vertical / Grupo</th>
+                  <th scope="col">Status no report</th>
+                  <th scope="col" class="is-num">Taxa de bounce exibida</th>
+                  <th scope="col" class="is-num">Aberturas únicas</th>
+                  <th scope="col" class="is-num">Cliques únicos</th>
+                  <th scope="col" class="is-num">Descadastros</th>
+                  <th scope="col" class="is-num">Complaints</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Vertical A / Gmail</td>
+                  <td><span class="badge badge--warning">Atenção</span></td>
+                  <td class="is-num">0,0% (0 rejeições)</td>
+                  <td class="is-num">6,00%</td>
+                  <td class="is-num">0,67%</td>
+                  <td class="is-num">0,00%</td>
+                  <td class="is-num">0,00%</td>
+                </tr>
+                <tr>
+                  <td>Vertical A / Microsoft</td>
+                  <td><span class="badge badge--positive">Dentro da referência</span></td>
+                  <td class="is-num">0,0% (arred.)</td>
+                  <td class="is-num">38,30%</td>
+                  <td class="is-num">0,29%</td>
+                  <td class="is-num">0,13%</td>
+                  <td class="is-num">0,01%</td>
+                </tr>
+                <tr>
+                  <td>Vertical B / Gmail</td>
+                  <td><span class="badge badge--positive">Dentro da referência</span></td>
+                  <td class="is-num">0,0% (0 rejeições)</td>
+                  <td class="is-num">31,60%</td>
+                  <td class="is-num">0,00%</td>
+                  <td class="is-num">0,00%</td>
+                  <td class="is-num">0,00%</td>
+                </tr>
+                <tr>
+                  <td>Vertical B / Microsoft</td>
+                  <td><span class="badge badge--positive">Dentro da referência</span></td>
+                  <td class="is-num">0,1% (arred.)</td>
+                  <td class="is-num">45,55%</td>
+                  <td class="is-num">0,21%</td>
+                  <td class="is-num">0,08%</td>
+                  <td class="is-num">0,02%</td>
+                </tr>
+                <tr>
+                  <td>Ambas / Outros</td>
+                  <td><span class="badge badge--neutral">Sem envios</span></td>
+                  <td class="is-num">—</td>
+                  <td class="is-num">—</td>
+                  <td class="is-num">—</td>
+                  <td class="is-num">—</td>
+                  <td class="is-num">—</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="two-col">
+            <div class="callout callout--warning">
+              <h3 class="callout-title">Lacunas de evidência (pendente de confirmação)</h3>
+              <p>
+                Não constam nas fontes verificadas: evolução consolidada de reputação ou
+                <em>inbox placement</em>, registro formal das mudanças de volume efetivamente
+                decididas a partir do report e medição de tempo manual economizado. Validação
+                depende do histórico de entregabilidade, decisões de volumetria e rotinas do time.
+              </p>
+            </div>
+
+            <div class="panel">
+              <h3 class="panel-title">Próximos passos de evolução</h3>
+              <ul>
+                <li>Persistir snapshots diários por BU e provedor para acompanhar tendências e revisar eventos tardios.</li>
+                <li>Conciliar a atribuição pelo nome da peça com o domínio de envio e sinais de reputação dos provedores.</li>
+                <li>Alertar sobre quebras de instrumentação e desvio entre volume planejado e observado.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Navegação entre Cases -->
+        <nav class="case-pager" aria-label="Navegação entre cases">
+          <a class="pager-link" href="../index.html">
+            <span class="pager-dir">← Voltar</span>
+            <span class="pager-name">Página inicial e matriz</span>
+          </a>
+          <a class="btn btn--secondary btn--sm" href="../index.html#matriz">Ver matriz</a>
+          <a class="pager-link pager-link--next" href="02-faixas-engajamento.html">
+            <span class="pager-dir">Próximo case →</span>
+            <span class="pager-name">02 · Faixas de engajamento multicanal</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Erick Ferreira Aleixo</strong>
+        <p class="footer-note">Case 01 · Portfólio CRM &amp; Salesforce Marketing Cloud · Dados anonimizados.</p>
+      </div>
+      <nav class="footer-links" aria-label="Navegação rápida no rodapé">
+        <a href="../index.html">Início</a>
+        <a href="02-faixas-engajamento.html">Case 02</a>
+        <a href="03-monitor-optin-whatsapp.html">Case 03</a>
+        <a href="04-grupo-controle-convite.html">Case 04</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

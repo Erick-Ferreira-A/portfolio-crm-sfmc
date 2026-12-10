@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case 02 — Faixas de engajamento multicanal em 22 unidades | Erick Ferreira Aleixo</title>
+  <meta name="description" content="Classificação semanal de engajamento multicanal (e-mail, SMS, push e WhatsApp) em 22 unidades e consolidado corporativo deduplicado na BU central no Salesforce Marketing Cloud." />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Voltar para a página inicial">
+        <span class="brand-mark" aria-hidden="true">EA</span>
+        <span>
+          Erick Ferreira Aleixo
+          <span class="brand-sub">CRM Tech · Salesforce Marketing Cloud</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegação entre páginas">
+        <a class="nav-link" href="../index.html">Início</a>
+        <a class="nav-link" href="01-warmup-report.html">Case 01</a>
+        <a class="nav-link" href="02-faixas-engajamento.html" aria-current="page">Case 02</a>
+        <a class="nav-link" href="03-monitor-optin-whatsapp.html">Case 03</a>
+        <a class="nav-link" href="04-grupo-controle-convite.html">Case 04</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" title="Alternar tema claro e escuro">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-label">Escuro</span>
+        </button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-mobile" aria-label="Abrir menu de navegação">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav-mobile" id="nav-mobile" aria-label="Navegação mobile">
+      <ul class="nav-mobile-list">
+        <li><a href="../index.html">← Página inicial</a></li>
+        <li><a href="01-warmup-report.html">01 · Report de warm-up (multi-BU)</a></li>
+        <li><a href="02-faixas-engajamento.html">02 · Faixas de engajamento (22+1 BUs)</a></li>
+        <li><a href="03-monitor-optin-whatsapp.html">03 · Monitor HTTP 400 WhatsApp (8 BUs)</a></li>
+        <li><a href="04-grupo-controle-convite.html">04 · Grupo controle (12 BUs)</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo-principal">
+    <!-- Cabeçalho do Case -->
+    <section class="case-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Caminho de navegação">
+          <a href="../index.html">Início</a>
+          <span aria-hidden="true">/</span>
+          <a href="../index.html#cases">Cases</a>
+          <span aria-hidden="true">/</span>
+          <span>Case 02</span>
+        </nav>
+
+        <div class="hero-role" style="margin-bottom: 12px;">
+          <span class="case-num">CASE 02</span>
+          <span class="badge badge--info">Multi-BU · 22 filhas + BU central</span>
+        </div>
+
+        <h1>Quatro grupos de engajamento multicanal para segmentar uma base multi-BU</h1>
+        <p class="case-subtitle">
+          A classificação semanal transformou sinais de e-mail, SMS, push e WhatsApp em segmentos
+          acionáveis nas 22 unidades e gerou uma visão corporativa deduplicada na BU central,
+          separando recência conhecida de ausência de evidência.
+        </p>
+
+        <div class="meta-grid" aria-label="Ficha técnica do projeto">
+          <div class="meta-item">
+            <span class="meta-label">Setor &amp; Escala</span>
+            <span class="meta-value">Rede nacional de shopping centers · B2C, 22 BUs filhas + BU central</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Módulos SFMC</span>
+            <span class="meta-value">Automation Studio, Data Views e DEs locais e compartilhadas (ENT.)</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Canais &amp; Stack</span>
+            <span class="meta-value">E-mail, SMS, Push e WhatsApp · SQL incremental</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Cadência</span>
+            <span class="meta-value">Semanal às segundas (05h15–11h30), após carga histórica</span>
+          </div>
+        </div>
+
+        <div class="chips" style="margin-top: 16px;" aria-label="Competências de CRM Pleno demonstradas">
+          <span class="chip">Modelagem de dados</span>
+          <span class="chip">Resolução de identidade</span>
+          <span class="chip">Segmentação de ciclo de vida</span>
+          <span class="chip">SQL incremental</span>
+          <span class="chip">Análise de cobertura</span>
+          <span class="chip">Operação multicanal</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Topo: Problema, Solução e Principal Resultado Confirmado -->
+    <section class="section" aria-label="Resumo executivo do case">
+      <div class="container">
+        <div class="exec-grid">
+          <article class="exec-card exec-card--problem">
+            <span class="exec-card-label">01 · Problema</span>
+            <h2 class="exec-headline">Base multi-BU sem critério único de engajamento</h2>
+            <ul class="exec-bullets">
+              <li>Um mesmo cliente interage com vários shoppings, mas faltava separar públicos ativos, em esfriamento e inativos.</li>
+              <li>A operação precisava segmentar localmente em 22 BUs e, ao mesmo tempo, dar visão consolidada sem duplicidade.</li>
+            </ul>
+          </article>
+
+          <article class="exec-card exec-card--solution">
+            <span class="exec-card-label">02 · Solução</span>
+            <h2 class="exec-headline">Classificação semanal em 4 canais (22 BUs + BU central)</h2>
+            <ul class="exec-bullets">
+              <li>Consolida a última ação do cliente em <strong>e-mail, SMS, push e WhatsApp</strong> em 4 grupos e 18 subfaixas compartilhadas.</li>
+              <li>Roda toda segunda-feira nas 22 filhas e fecha o consolidado deduplicado na BU central às 11h30.</li>
+            </ul>
+          </article>
+
+          <article class="exec-card exec-card--result">
+            <span class="exec-card-label">03 · Resultado confirmado</span>
+            <span class="exec-highlight num">Mais de 4 milhões de clientes contactáveis classificados</span>
+            <ul class="exec-bullets">
+              <li>Base mapeada: <strong>14,2%</strong> Quente · <strong>3,6%</strong> Esfriando · <strong>6,6%</strong> Dormente · <strong>75,6%</strong> Inativo.</li>
+              <li>Diagnóstico apontou que <strong>95,03%</strong> dos contatos sem engajamento já haviam recebido envio (31,14% com 51+ envios).</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="case-body">
+      <div class="container case-stack">
+        <!-- Diagnóstico e Regras -->
+        <section class="case-section" aria-labelledby="sec-decisoes">
+          <div class="case-section-head">
+            <span class="case-section-num">01</span>
+            <h2 id="sec-decisoes">Diagnóstico, regras multicanal e catálogo de faixas</h2>
+          </div>
+
+          <p>
+            A classificação considera estritamente a data da última <strong>ação</strong> do cliente
+            em fuso comum: abertura e clique de e-mail (excluindo clique de descadastro), clique de
+            SMS, abertura de push e leitura de WhatsApp. O modelo retém o maior timestamp disponível
+            e, em caso de empate, aplica a prioridade <strong>e-mail → push → WhatsApp → SMS</strong>.
+          </p>
+
+          <ul>
+            <li><strong>Identidade e vínculo local:</strong> chaves legadas em formato de endereço são ligadas ao identificador de conta com a dimensão da unidade; o cadastro restringe elegibilidade, enquanto a classificação depende de eventos de engajamento.</li>
+            <li><strong>Escopo entre BU central e filhas:</strong> e-mails da BU central ficam fora do indicador, e o SMS central é atribuído a todas as unidades às quais o contato pertence.</li>
+            <li><strong>Recálculo dinâmico:</strong> a faixa é recalculada semanalmente — um novo evento devolve o cliente ao grupo <em>Quente</em>; sem novos sinais, o acúmulo de dias desloca o contato pelas subfaixas.</li>
+          </ul>
+
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Grupo oficial</th>
+                  <th scope="col">Regra de recência</th>
+                  <th scope="col">Subfaixas no catálogo compartilhado (18 intervalos)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="badge badge--positive">Quente</span></td>
+                  <td class="num">0–90 dias</td>
+                  <td class="num">0–30, 31–60, 61–90</td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge--info">Esfriando</span></td>
+                  <td class="num">91–180 dias</td>
+                  <td class="num">91–120, 121–130, 131–160, 161–180</td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge--warning">Dormente</span></td>
+                  <td class="num">181–365 dias</td>
+                  <td class="num">181–210, 211–240, 241–270, 271–300, 301–330, 331–365</td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge--neutral">Inativo</span></td>
+                  <td class="num">366+ dias ou sem registro</td>
+                  <td class="num">366–1.095, 1.096–2.190, 2.191–3.650, 3.651+, sem data (<code>−1</code>)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="footer-note">
+            Nota de terminologia: <em>“Esfriando”</em> é o nome oficial do grupo de 91 a 180 dias no
+            desenho documentado. Uma régua anterior de reengajamento para 91 dias sem abertura foi
+            documentada, porém o ativo localizado na unidade amostrada encontrava-se em <code>Draft</code>,
+            e a vinculação dessa régua à classificação de 2026 segue pendente.
+          </p>
+        </section>
+
+        <!-- Fluxo Ponta a Ponta + DEs -->
+        <section class="case-section" aria-labelledby="sec-fluxo">
+          <div class="case-section-head">
+            <span class="case-section-num">02</span>
+            <h2 id="sec-fluxo">Fluxo semanal multi-BU e modelagem de DEs</h2>
+          </div>
+
+          <p>
+            Às segundas-feiras, a BU central abre o ciclo às <strong>05h15</strong> copiando a base
+            contactável, atualizando SMS central (cliques + <code>_Subscribers</code>) e reiniciando
+            o consolidado. Entre <strong>06h30 e 10h00</strong>, as 22 BUs filhas leem
+            <code>_Open</code> e <code>_Click</code> locais (relendo 35 dias na rotina incremental e
+            mantendo a maior data após a carga histórica desde ~fev/2022) mais os extratos
+            compartilhados de push e WhatsApp. Cada BU publica cinco resumos locais e envia sua maior
+            data ao consolidado <code>ENT.</code>. Às <strong>11h30</strong>, a BU central fecha a
+            linha única deduplicada da rede nos cinco resumos.
+          </p>
+
+          <div class="flow-shell" role="region" aria-label="Diagrama de fluxo das faixas de engajamento">
+            <div class="flow-caption">
+              <span><strong>Orquestração semanal BU central ↔ 22 BUs filhas</strong></span>
+              <span class="badge badge--neutral">05h15 abertura → 06h30–10h00 filhas → 11h30 fechamento</span>
+            </div>
+
+            <div class="flow-stages">
+              <div class="flow-stage">
+                <div class="flow-node flow-node--input">
+                  <span class="flow-node-tag">05h15 · BU Central</span>
+                  <span class="flow-node-title">Base contactável e SMS central</span>
+                  <span class="flow-node-sub">Abertura e reinício do consolidado</span>
+                </div>
+                <div class="flow-node flow-node--input">
+                  <span class="flow-node-tag">Canais locais e ENT.</span>
+                  <span class="flow-node-title">E-mail, push e WhatsApp</span>
+                  <span class="flow-node-sub">Janela incremental de 35 dias</span>
+                </div>
+              </div>
+
+              <div class="flow-arrow" aria-hidden="true"></div>
+
+              <div class="flow-stage">
+                <div class="flow-node flow-node--data">
+                  <span class="flow-node-tag">06h30–10h00 · 22 BUs</span>
+                  <span class="flow-node-title">Último evento por canal e BU</span>
+                  <span class="flow-node-sub">Preserva a maior data observada</span>
+                </div>
+                <div class="flow-node flow-node--input">
+                  <span class="flow-node-tag">Referência ENT.</span>
+                  <span class="flow-node-title">Catálogo compartilhado</span>
+                  <span class="flow-node-sub">18 faixas com código −1 para sem data</span>
+                </div>
+              </div>
+
+              <div class="flow-arrow" aria-hidden="true"></div>
+
+              <div class="flow-stage">
+                <div class="flow-node flow-node--data">
+                  <span class="flow-node-tag">Classificação local</span>
+                  <span class="flow-node-title">Classificação em 18 faixas</span>
+                  <span class="flow-node-sub">Base pronta para segmentação por BU</span>
+                </div>
+                <div class="flow-node flow-node--data">
+                  <span class="flow-node-tag">Consolidação ENT.</span>
+                  <span class="flow-node-title">Maior data por cliente em ENT.</span>
+                  <span class="flow-node-sub">Agregação cross-BU por IdConta</span>
+                </div>
+              </div>
+
+              <div class="flow-arrow" aria-hidden="true"></div>
+
+              <div class="flow-stage">
+                <div class="flow-node flow-node--output">
+                  <span class="flow-node-tag">Saída local</span>
+                  <span class="flow-node-title">Cinco resumos por BU</span>
+                  <span class="flow-node-sub">Visão operacional de cada unidade</span>
+                </div>
+                <div class="flow-node flow-node--output">
+                  <span class="flow-node-tag">11h30 · BU Central</span>
+                  <span class="flow-node-title">Fechamento deduplicado da rede</span>
+                  <span class="flow-node-sub">Linha corporativa única nos 5 resumos</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">DE sanitizada</th>
+                  <th scope="col">Papel e estrutura</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>DE_Engajamento_Por_Canal</code></td>
+                  <td>PK de conta, última data e indicador por canal, última data geral e canal vencedor.</td>
+                </tr>
+                <tr>
+                  <td><code>DE_Faixas_Classificacao</code></td>
+                  <td>PK de conta, dias sem engajamento, grupo, subfaixa, canal associado e flags por canal.</td>
+                </tr>
+                <tr>
+                  <td><code>ENT.DE_Faixas_Catalogo</code></td>
+                  <td>18 intervalos com ordem, grupo e limites em dias, incluindo <code>−1</code> para ausência de data.</td>
+                </tr>
+                <tr>
+                  <td><code>ENT.DE_Engajamento_Consolidado</code> e resumos</td>
+                  <td>Maior data consolidada por conta e contagens analíticas em cinco visões por BU com linha corporativa.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Governança e QA -->
+        <section class="case-section" aria-labelledby="sec-qa">
+          <div class="case-section-head">
+            <span class="case-section-num">03</span>
+            <h2 id="sec-qa">Verificações, governança e limites de cobertura</h2>
+          </div>
+
+          <ul>
+            <li><strong>Redução de concorrência em escrita:</strong> as queries de cada canal atualizam uma coluna por vez em etapas distintas, evitando disputas sobre as mesmas linhas.</li>
+            <li><strong>Preservação incremental:</strong> cada execução guarda a maior data observada, impedindo regressão histórica quando a janela de 35 dias avança.</li>
+            <li><strong>Conciliação local vs. corporativa:</strong> os resumos somam todas as faixas e o consolidado mantém exatamente uma linha por conta; a diferença entre a soma das 22 unidades e o consolidado corporativo representa o excedente de contagens de clientes presentes em múltiplas unidades.</li>
+            <li><strong>Limites de cobertura por canal:</strong> a cobertura de push varia conforme aplicativo, unidade e fuso; a falta de links rastreados em parte do histórico recente reduz o sinal observável de SMS; os resumos operacionais preservam apenas a última fotografia semanal.</li>
+          </ul>
+        </section>
+
+        <!-- SQL Sanitizado -->
+        <section class="case-section" aria-labelledby="sec-sql">
+          <div class="case-section-head">
+            <span class="case-section-num">04</span>
+            <h2 id="sec-sql">Trecho SQL sanitizado (classificação local por catálogo)</h2>
+          </div>
+
+          <p>
+            Trecho da Query Activity de classificação local (modo <code>Overwrite</code>), utilizando
+            <code>CROSS APPLY</code> para mapear ausência de data (<code>−1</code>) e proteger contra
+            diferenças negativas de fuso antes da junção por intervalo com o catálogo compartilhado.
+          </p>
+
+          <div class="code-card">
+            <div class="code-header">
+              <span class="code-label">SQL · SFMC Query Activity (trecho sanitizado)</span>
+              <button type="button" class="copy-btn" data-copy-sql>Copiar SQL</button>
+            </div>
+            <pre class="code-pre"><code class="language-sql">SELECT
+    cli.IdConta,
+    t.DataUltimoEngajamento,
+    d.Dias AS DiasSemEngajamento,
+    f.Grupo,
+    f.Faixa,
+    ISNULL(t.EngajouEmail, 0) AS EngajouEmail
+FROM ENT.DE_Clientes_Unidade AS cli
+INNER JOIN ENT.DE_Base_Contactavel AS b
+    ON b.IdConta = cli.IdConta
+LEFT JOIN DE_Engajamento_Por_Canal AS t
+    ON t.IdConta = cli.IdConta
+CROSS APPLY (
+    SELECT CASE
+        WHEN t.DataUltimoEngajamento IS NULL THEN -1
+        WHEN DATEDIFF(day, t.DataUltimoEngajamento, GETDATE()) &lt; 0 THEN 0
+        ELSE DATEDIFF(day, t.DataUltimoEngajamento, GETDATE())
+    END AS Dias
+) AS d
+INNER JOIN ENT.DE_Faixas_Catalogo AS f
+    ON d.Dias BETWEEN f.DiasInicio AND f.DiasFim</code></pre>
+          </div>
+        </section>
+
+        <!-- Evidência Visual -->
+        <section class="case-section" aria-labelledby="sec-evidencia">
+          <div class="case-section-head">
+            <span class="case-section-num">05</span>
+            <h2 id="sec-evidencia">Evidência visual sanitizada</h2>
+          </div>
+
+          <figure class="evidence-card" style="margin: 0;">
+            <div class="evidence-bar">
+              <div class="evidence-meta">
+                <span>Distribuição consolidada por grupo de recência</span>
+                <span class="badge badge--info">Documentação do fluxo · Sanitizado</span>
+              </div>
+              <button
+                type="button"
+                class="btn btn--secondary btn--sm"
+                data-lightbox-src="../assets/img/faixas-resumo.png"
+                data-lightbox-alt="Distribuição por grupo extraída da documentação do fluxo"
+                data-lightbox-title="Case 02 — Distribuição da base contactável por faixa"
+                data-lightbox-caption="Primeira leitura da base contactável única por recência de engajamento."
+              >
+                Ampliar evidência
+              </button>
+            </div>
+
+            <div class="evidence-stage">
+              <button
+                type="button"
+                class="evidence-trigger"
+                data-lightbox-src="../assets/img/faixas-resumo.png"
+                data-lightbox-alt="Distribuição por grupo extraída da documentação do fluxo"
+                data-lightbox-title="Case 02 — Distribuição da base contactável por faixa"
+                data-lightbox-caption="Primeira leitura da base contactável única por recência de engajamento."
+                aria-label="Abrir tabela de faixas de engajamento em visualização ampliada"
+              >
+                <img
+                  class="evidence-img evidence-img--wide"
+                  src="../assets/img/faixas-resumo.png"
+                  alt="Distribuição por grupo extraída da documentação do fluxo"
+                  width="800"
+                  height="340"
+                />
+              </button>
+            </div>
+
+            <figcaption class="evidence-caption">
+              <strong>Legenda:</strong> Primeira leitura da base contactável única por recência de
+              engajamento, evidenciando a concentração no grupo Inativo (75,6%) e a parcela Quente
+              (14,2%).
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- Resultados, Diagnóstico Complementar e Lacunas -->
+        <section class="case-section" aria-labelledby="sec-resultados">
+          <div class="case-section-head">
+            <span class="case-section-num">06</span>
+            <h2 id="sec-resultados">Leitura confirmada, diagnóstico da base inativa e limites</h2>
+          </div>
+
+          <div class="two-col">
+            <div class="panel">
+              <h3 class="panel-title">Distribuição relativa e evolução entre fotos</h3>
+              <ul>
+                <li><strong>Escala:</strong> mais de <strong>4 milhões de clientes contactáveis únicos</strong> classificados no consolidado (com excedente relevante na soma das 22 unidades por presença multi-unidade).</li>
+                <li><strong>Primeira rodada completa:</strong> Quente <strong>14,2%</strong>, Esfriando <strong>3,6%</strong>, Dormente <strong>6,6%</strong> e Inativo <strong>75,6%</strong>.</li>
+                <li><strong>Leitura posterior no SFMC:</strong> o grupo Quente registrou <strong>14,36%</strong> frente a <strong>14,20%</strong> na primeira rodada (<strong>+0,16 p.p.</strong>).</li>
+                <li><strong>Ressalva metodológica:</strong> trata-se de duas fotografias de uma população dinâmica; atribuir esse movimento a uma régua específica exige análise de coortes e histórico de exposições.</li>
+              </ul>
+            </div>
+
+            <div class="panel">
+              <h3 class="panel-title">Diagnóstico de contatos sem engajamento registrado</h3>
+              <ul>
+                <li><strong>95,03%</strong> dos clientes sem engajamento registrado possuíam algum envio identificado no histórico disponível; apenas <strong>4,97%</strong> não tinham envio identificado.</li>
+                <li>Entre os contatos que tinham envio identificado, <strong>31,14%</strong> acumulavam <strong>51 ou mais envios</strong> sem sinal de engajamento.</li>
+                <li><strong>Alcance por canal</strong> (um mesmo contato pode aparecer em mais de um canal): <strong>92,54%</strong> em e-mail, <strong>11,52%</strong> em push, <strong>11,12%</strong> em SMS e <strong>0,08%</strong> em WhatsApp.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="callout callout--warning">
+              <h3 class="callout-title">Lacunas de evidência (pendente de confirmação)</h3>
+              <p>
+                Seguem pendentes de validação: quais jornadas publicadas consomem diretamente a DE
+                de classificação, matriz de transições antes/depois entre faixas, crescimento da base
+                engajada atribuível a réguas e impacto em indicadores de envio e entregabilidade
+                (validação via Entry Sources, versões publicadas e snapshots por data).
+              </p>
+            </div>
+
+            <div class="panel">
+              <h3 class="panel-title">Próximos passos de evolução</h3>
+              <ul>
+                <li>Gravar snapshots semanais históricos e matriz de transição com coortes estáveis.</li>
+                <li>Pilotar réguas por faixa com grupo controle persistente, opt-in por canal e metas de reativação.</li>
+                <li>Monitorar frescor das cargas, cobertura de eventos e eventuais divergências por unidade.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <nav class="case-pager" aria-label="Navegação entre cases">
+          <a class="pager-link" href="01-warmup-report.html">
+            <span class="pager-dir">← Case anterior</span>
+            <span class="pager-name">01 · Report de warm-up (multi-BU)</span>
+          </a>
+          <a class="btn btn--secondary btn--sm" href="../index.html#matriz">Ver matriz</a>
+          <a class="pager-link pager-link--next" href="03-monitor-optin-whatsapp.html">
+            <span class="pager-dir">Próximo case →</span>
+            <span class="pager-name">03 · Monitor HTTP 400 WhatsApp</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Erick Ferreira Aleixo</strong>
+        <p class="footer-note">Case 02 · Portfólio CRM &amp; Salesforce Marketing Cloud · Dados anonimizados.</p>
+      </div>
+      <nav class="footer-links" aria-label="Navegação rápida no rodapé">
+        <a href="../index.html">Início</a>
+        <a href="01-warmup-report.html">Case 01</a>
+        <a href="03-monitor-optin-whatsapp.html">Case 03</a>
+        <a href="04-grupo-controle-convite.html">Case 04</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

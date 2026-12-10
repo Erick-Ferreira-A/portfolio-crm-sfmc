@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case 03 — Monitor de HTTP 400 na Custom Opt-in de WhatsApp | Erick Ferreira Aleixo</title>
+  <meta name="description" content="Automação a cada 15 minutos em oito BUs sobre o Journey History REST para detectar concentrações de HTTP 400 na Custom Opt-in de WhatsApp com abertura de incidente e supressão de alertas repetidos." />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Voltar para a página inicial">
+        <span class="brand-mark" aria-hidden="true">EA</span>
+        <span>
+          Erick Ferreira Aleixo
+          <span class="brand-sub">CRM Tech · Salesforce Marketing Cloud</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegação entre páginas">
+        <a class="nav-link" href="../index.html">Início</a>
+        <a class="nav-link" href="01-warmup-report.html">Case 01</a>
+        <a class="nav-link" href="02-faixas-engajamento.html">Case 02</a>
+        <a class="nav-link" href="03-monitor-optin-whatsapp.html" aria-current="page">Case 03</a>
+        <a class="nav-link" href="04-grupo-controle-convite.html">Case 04</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" title="Alternar tema claro e escuro">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-label">Escuro</span>
+        </button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-mobile" aria-label="Abrir menu de navegação">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav-mobile" id="nav-mobile" aria-label="Navegação mobile">
+      <ul class="nav-mobile-list">
+        <li><a href="../index.html">← Página inicial</a></li>
+        <li><a href="01-warmup-report.html">01 · Report de warm-up (multi-BU)</a></li>
+        <li><a href="02-faixas-engajamento.html">02 · Faixas de engajamento (22+1 BUs)</a></li>
+        <li><a href="03-monitor-optin-whatsapp.html">03 · Monitor HTTP 400 WhatsApp (8 BUs)</a></li>
+        <li><a href="04-grupo-controle-convite.html">04 · Grupo controle (12 BUs)</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo-principal">
+    <!-- Cabeçalho do Case -->
+    <section class="case-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Caminho de navegação">
+          <a href="../index.html">Início</a>
+          <span aria-hidden="true">/</span>
+          <a href="../index.html#cases">Cases</a>
+          <span aria-hidden="true">/</span>
+          <span>Case 03</span>
+        </nav>
+
+        <div class="hero-role" style="margin-bottom: 12px;">
+          <span class="case-num">CASE 03</span>
+          <span class="badge badge--warning">Observabilidade · 8 BUs · 15 min · Latência real pendente</span>
+        </div>
+
+        <h1>Monitoramento de HTTP 400 na Custom Opt-in de WhatsApp</h1>
+        <p class="case-subtitle">
+          Uma rotina executada a cada 15 minutos em oito BUs passou a buscar concentrações de HTTP
+          400 no Journey History REST, abrindo incidentes acionáveis com supressão de alertas repetidos.
+        </p>
+
+        <div class="meta-grid" aria-label="Ficha técnica do projeto">
+          <div class="meta-item">
+            <span class="meta-label">Setor &amp; Escala</span>
+            <span class="meta-value">Grande locadora de veículos · B2C, 8 BUs</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Módulos SFMC</span>
+            <span class="meta-value">Journey Builder, Automation Studio, Verification, DEs e Content Builder</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Stack Técnica</span>
+            <span class="meta-value">Journey History REST, Script Activity e SQL</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Cadência</span>
+            <span class="meta-value">A cada 15 min (janela fechada + 5 min de margem)</span>
+          </div>
+        </div>
+
+        <div class="chips" style="margin-top: 16px;" aria-label="Competências de CRM Pleno demonstradas">
+          <span class="chip">Observabilidade</span>
+          <span class="chip">Diagnóstico REST</span>
+          <span class="chip">Governança de opt-in</span>
+          <span class="chip">Automação de incidentes</span>
+          <span class="chip">QA operacional</span>
+          <span class="chip">Multicanalidade</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Topo: Problema, Solução e Principal Resultado Confirmado -->
+    <section class="section" aria-label="Resumo executivo do case">
+      <div class="container">
+        <div class="exec-grid">
+          <article class="exec-card exec-card--problem">
+            <span class="exec-card-label">01 · Problema</span>
+            <h2 class="exec-headline">Falhas silenciosas de WhatsApp só descobertas via reclamação</h2>
+            <ul class="exec-bullets">
+              <li>A Custom Opt-in retornava <strong>HTTP 400</strong>, mas o SFMC marcava a etapa como <code>Complete / Warning / Continue</code>.</li>
+              <li>Acompanhar apenas a conclusão da jornada deixava a quebra invisível para o time.</li>
+            </ul>
+          </article>
+
+          <article class="exec-card exec-card--solution">
+            <span class="exec-card-label">02 · Solução</span>
+            <h2 class="exec-headline">Monitor a cada 15 min em 8 BUs com supressão de ruído</h2>
+            <ul class="exec-bullets">
+              <li>Script Activity lê o Journey History REST e SQL abre incidente com <strong>≥ 20 chamadas e ≥ 90% de HTTP 400</strong>.</li>
+              <li>Suprime alertas repetidos enquanto aberto e só encerra após 2 janelas consecutivas saudáveis.</li>
+            </ul>
+          </article>
+
+          <article class="exec-card exec-card--result">
+            <span class="exec-card-label">03 · Resultado confirmado</span>
+            <span class="exec-highlight num">8 agendas ativas (15 min) + alerta validado em homologação</span>
+            <ul class="exec-bullets">
+              <li>Correção do endpoint no diagnóstico elevou o retorno para <strong>97,8% de HTTP 200</strong> (ante 67,5% de erro 400).</li>
+              <li>Cenário simulado (18/20 = 90%) disparou e-mail limpo; <strong>latência real em produção segue pendente</strong>.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="case-body">
+      <div class="container case-stack">
+        <!-- Diagnóstico e Decisões -->
+        <section class="case-section" aria-labelledby="sec-decisoes">
+          <div class="case-section-head">
+            <span class="case-section-num">01</span>
+            <h2 id="sec-decisoes">Diagnóstico e regras de abertura e supressão</h2>
+          </div>
+
+          <p>
+            A Custom Activity chama um serviço externo de opt-in configurado na versão da jornada,
+            enquanto a atividade nativa de WhatsApp executa o canal. Na investigação de uma jornada
+            transacional, versões que apontavam diretamente para uma função externa apresentaram
+            rejeições; a publicação de uma versão com o endereço de referência da integração
+            restabeleceu respostas 200 e a operação confirmou a retomada do recebimento (a validação
+            interna que levou a função antiga a devolver 400 segue aberta).
+          </p>
+
+          <div class="two-col">
+            <div class="panel">
+              <h3 class="panel-title">Regra de abertura de incidente</h3>
+              <ul>
+                <li><strong>Agrupamento técnico:</strong> BU + jornada + versão + atividade no Journey History REST.</li>
+                <li><strong>Janela de coleta:</strong> janela fechada de 15 minutos com margem inicial de 5 minutos para atualização do histórico.</li>
+                <li><strong>Limiar crítico:</strong> pelo menos <strong>20 respostas HTTP</strong> e pelo menos <strong>90% de HTTP 400</strong> no mesmo grupo (<code>10 * HTTP400 &gt;= 9 * TotalHTTP</code>).</li>
+              </ul>
+            </div>
+
+            <div class="panel">
+              <h3 class="panel-title">Supressão de alertas repetidos e rearme</h3>
+              <ul>
+                <li><strong>Controle de lote:</strong> só avalia lotes marcados como prontos e impede reavaliação do mesmo lote.</li>
+                <li><strong>Supressão durante incidente:</strong> enquanto o incidente permanece aberto, novos avisos repetidos são suprimidos.</li>
+                <li><strong>Encerramento controlado:</strong> exige <strong>2 janelas consecutivas de 15 min</strong> com pelo menos 20 respostas e taxa abaixo de 90% de HTTP 400 para fechar o incidente e reabilitar um novo alerta caso a falha volte.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Fluxo Ponta a Ponta + DEs -->
+        <section class="case-section" aria-labelledby="sec-fluxo">
+          <div class="case-section-head">
+            <span class="case-section-num">02</span>
+            <h2 id="sec-fluxo">Arquitetura ponta a ponta e Data Extensions</h2>
+          </div>
+
+          <p>
+            A Script Activity autentica com escopo somente leitura (configuração cifrada), descobre
+            as atividades opt-in, consulta o Journey History e grava métricas agregadas. Quatro
+            queries calculam métricas, avaliam/persistem incidentes e preparam a fila de destinatários.
+            A <code>Verification</code> encerra o ciclo quando a fila está vazia; havendo pendência,
+            o e-mail operacional é enviado com dados da unidade, jornada, versão, janela, volume,
+            respostas HTTP e taxa de erro, seguido por uma quinta query que registra a passagem pela
+            etapa de envio. Uma das unidades possui encaminhamento dedicado via BU central.
+          </p>
+
+          <div class="flow-shell" role="region" aria-label="Diagrama de fluxo do monitor de HTTP 400">
+            <div class="flow-caption">
+              <span><strong>Ciclo de monitoramento e decisão (8 BUs)</strong></span>
+              <span class="badge badge--neutral">Cadência de 15 min · Decisão via Verification</span>
+            </div>
+
+            <div class="flow-stages">
+              <div class="flow-stage">
+                <div class="flow-node flow-node--input">
+                  <span class="flow-node-tag">Origem</span>
+                  <span class="flow-node-title">Jornada e atividade REST</span>
+                  <span class="flow-node-sub">Custom Opt-in → Journey History</span>
+                </div>
+              </div>
+
+              <div class="flow-arrow" aria-hidden="true"></div>
+
+              <div class="flow-stage">
+                <div class="flow-node flow-node--data">
+                  <span class="flow-node-tag">Coleta (15 min)</span>
+                  <span class="flow-node-title">Script Activity</span>
+                  <span class="flow-node-sub">Grava lotes e métricas agregadas</span>
+                </div>
+              </div>
+
+              <div class="flow-arrow" aria-hidden="true"></div>
+
+              <div class="flow-stage">
+                <div class="flow-node flow-node--data">
+                  <span class="flow-node-tag">4 Queries SQL</span>
+                  <span class="flow-node-title">Limiar e estado do incidente</span>
+                  <span class="flow-node-sub">≥20 HTTP e ≥90% 400 + fila</span>
+                </div>
+              </div>
+
+              <div class="flow-arrow" aria-hidden="true"></div>
+
+              <div class="flow-stage">
+                <div class="flow-node flow-node--decision">
+                  <span class="flow-node-tag">Decisão</span>
+                  <span class="flow-node-title">Fila e Verification</span>
+                  <span class="flow-node-sub">Avalia se há incidente pendente</span>
+                </div>
+              </div>
+
+              <div class="flow-arrow" aria-hidden="true"></div>
+
+              <div class="flow-stage">
+                <div class="flow-node flow-node--output">
+                  <span class="flow-node-tag">Se incidente pendente</span>
+                  <span class="flow-node-title">E-mail operacional</span>
+                  <span class="flow-node-sub">Seguido por registro de processamento</span>
+                </div>
+                <div class="flow-node flow-node--muted">
+                  <span class="flow-node-tag">Se fila vazia</span>
+                  <span class="flow-node-title">Encerra o ciclo</span>
+                  <span class="flow-node-sub">Sem disparo desnecessário</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">DE sanitizada</th>
+                  <th scope="col">Papel e estrutura</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>DE_OptIn_Lotes</code></td>
+                  <td>Janela analisada, identificador do lote, modo (homologação/produção) e flag de coleta pronta.</td>
+                </tr>
+                <tr>
+                  <td><code>DE_OptIn_Metricas</code></td>
+                  <td>Chave do grupo e lote, janela, BU, jornada, versão, atividade, HTTP 200, HTTP 400 e total HTTP.</td>
+                </tr>
+                <tr>
+                  <td><code>DE_OptIn_Incidentes</code></td>
+                  <td>Estado aberto, pendência de alerta, último lote processado e contador de janelas consecutivas saudáveis.</td>
+                </tr>
+                <tr>
+                  <td><code>DE_OptIn_Envio</code> e destinatários</td>
+                  <td>Audiência ativa por modo, detalhe agregado do alerta para o e-mail e controle de processamento.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Governança e QA -->
+        <section class="case-section" aria-labelledby="sec-qa">
+          <div class="case-section-head">
+            <span class="case-section-num">03</span>
+            <h2 id="sec-qa">Verificações, segurança e governança</h2>
+          </div>
+
+          <ul>
+            <li><strong>Separação de ambientes:</strong> homologação e produção operam com modos e listas de destinatários independentes, evitando falsos alarmes durante testes.</li>
+            <li><strong>Qualidade de destinatários:</strong> verificação de colisão por e-mail normalizado antes do envio do alerta.</li>
+            <li><strong>Menor privilégio:</strong> a leitura do Journey History utiliza credencial com escopo restrito de leitura e configuração cifrada.</li>
+            <li><strong>Runbook embutido no alerta:</strong> orienta conferir a configuração da versão no Journey Builder e acionar a infraestrutura com a janela exata do incidente.</li>
+            <li><strong>Distinção de métricas:</strong> a marca de passagem pela etapa de envio e o tracking real de entrega do e-mail são tratados como medidas distintas.</li>
+          </ul>
+        </section>
+
+        <!-- SQL Sanitizado -->
+        <section class="case-section" aria-labelledby="sec-sql">
+          <div class="case-section-head">
+            <span class="case-section-num">04</span>
+            <h2 id="sec-sql">Trecho SQL sanitizado (limiar e janelas consecutivas saudáveis)</h2>
+          </div>
+
+          <p>
+            Trecho da avaliação de estado do incidente: compara o lote atual pronto com o estado
+            persistido via <code>FULL OUTER JOIN</code>, classifica criticidade
+            (<code>TotalHTTP &gt;= 20</code> e <code>90%+</code> de HTTP 400) e incrementa a contagem
+            de janelas saudáveis consecutivas de 15 minutos para fechamento seguro.
+          </p>
+
+          <div class="code-card">
+            <div class="code-header">
+              <span class="code-label">SQL · SFMC Query Activity (trecho sanitizado)</span>
+              <button type="button" class="copy-btn" data-copy-sql>Copiar SQL</button>
+            </div>
+            <pre class="code-pre"><code class="language-sql">SELECT
+    m.ChaveGrupo,
+    CASE
+        WHEN m.IdLote IS NULL OR m.IdLote = i.IdLote THEN 0
+        WHEN m.TotalHTTP &gt;= 20 AND 10 * m.HTTP400 &gt;= 9 * m.TotalHTTP THEN 1
+        ELSE 0
+    END AS Critico,
+    CASE
+        WHEN m.IdLote IS NULL OR m.IdLote = i.IdLote THEN COALESCE(i.JanelasSaudaveis, 0)
+        WHEN i.Aberto = 1 AND m.TotalHTTP &gt;= 20 AND 10 * m.HTTP400 &lt; 9 * m.TotalHTTP
+            THEN CASE
+                WHEN DATEDIFF(minute, i.UltimaJanelaUTC, m.FimJanelaUTC) = 15
+                    THEN i.JanelasSaudaveis + 1
+                ELSE 1
+            END
+        ELSE 0
+    END AS JanelasSaudaveis
+FROM DE_OptIn_Metricas AS m
+FULL OUTER JOIN DE_OptIn_Incidentes AS i
+    ON i.ChaveGrupo = m.ChaveGrupo
+INNER JOIN DE_OptIn_Lotes AS l
+    ON l.Slot = 'ATUAL'
+    AND l.Pronto = 1
+    AND l.Modo = COALESCE(m.Modo, i.Modo)
+WHERE (m.IdLote = l.IdLote AND (i.IdLote IS NULL OR i.IdLote &lt;&gt; l.IdLote))
+    OR i.Pendente = 1</code></pre>
+          </div>
+        </section>
+
+        <!-- Evidência Visual -->
+        <section class="case-section" aria-labelledby="sec-evidencia">
+          <div class="case-section-head">
+            <span class="case-section-num">05</span>
+            <h2 id="sec-evidencia">Evidência visual sanitizada (homologação com dados simulados)</h2>
+          </div>
+
+          <figure class="evidence-card" style="margin: 0;">
+            <div class="evidence-bar">
+              <div class="evidence-meta">
+                <span>Alerta de opt-in WhatsApp disparado em teste</span>
+                <span class="badge badge--warning">Homologação · Dados simulados</span>
+              </div>
+              <button
+                type="button"
+                class="btn btn--secondary btn--sm"
+                data-lightbox-src="../assets/img/opt-in-alerta.png"
+                data-lightbox-alt="E-mail de homologação de HTTP 400 com identificadores e horário de teste removidos"
+                data-lightbox-title="Case 03 — Alerta de homologação (dados simulados)"
+                data-lightbox-caption="Alerta real de homologação com dados simulados, disparado com 90% de HTTP 400 (18 de 20 chamadas)."
+              >
+                Ampliar evidência
+              </button>
+            </div>
+
+            <div class="evidence-stage">
+              <button
+                type="button"
+                class="evidence-trigger"
+                data-lightbox-src="../assets/img/opt-in-alerta.png"
+                data-lightbox-alt="E-mail de homologação de HTTP 400 com identificadores e horário de teste removidos"
+                data-lightbox-title="Case 03 — Alerta de homologação (dados simulados)"
+                data-lightbox-caption="Alerta real de homologação com dados simulados, disparado com 90% de HTTP 400 (18 de 20 chamadas)."
+                aria-label="Abrir e-mail de homologação do alerta HTTP 400 em visualização ampliada"
+              >
+                <img
+                  class="evidence-img evidence-img--wide"
+                  src="../assets/img/opt-in-alerta.png"
+                  alt="E-mail de homologação de HTTP 400 com identificadores e horário de teste removidos"
+                  width="800"
+                  height="440"
+                />
+              </button>
+            </div>
+
+            <figcaption class="evidence-caption">
+              <strong>Legenda:</strong> Alerta real de <strong>homologação com dados simulados</strong>,
+              disparado ao atingir o limiar de 90% de HTTP 400 (18 de 20 chamadas), já incluindo o
+              bloco de orientação técnica (“O que verificar”).
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- Resultados, Lacunas e Evolução -->
+        <section class="case-section" aria-labelledby="sec-resultados">
+          <div class="case-section-head">
+            <span class="case-section-num">06</span>
+            <h2 id="sec-resultados">Resultados confirmados, latência pendente e evolução</h2>
+          </div>
+
+          <div class="panel">
+            <h3 class="panel-title">Evidências quantitativas confirmadas (em proporção e cadência)</h3>
+            <ul>
+              <li><strong>Cobertura operacional:</strong> <strong>8 agendas conferidas ativas</strong> executando a cada <strong>15 minutos</strong>.</li>
+              <li><strong>Recorte de diagnóstico e recuperação:</strong> em janela diagnóstica de 30 minutos, observou-se <strong>67,5% de HTTP 400</strong> contra <strong>32,5% de HTTP 200</strong> (com dois fluxos falhando em todas as chamadas daquela janela). Após o ajuste de endpoint em uma jornada, a nova versão atingiu <strong>97,8% de HTTP 200</strong> no recorte de recuperação.</li>
+              <li><strong>Validação de homologação:</strong> o cenário normal (baixa taxa de erro) gerou <strong>zero destinatários</strong> na fila; o cenário crítico simulado (<strong>18 HTTP 400 em 20 chamadas = 90%</strong>) gerou e-mail entregue e também foi homologado no encaminhamento dedicado.</li>
+            </ul>
+          </div>
+
+          <div class="two-col">
+            <div class="callout callout--warning">
+              <h3 class="callout-title">Lacunas de evidência (latência real em produção pendente)</h3>
+              <p>
+                A <strong>latência real em produção</strong> (do primeiro erro HTTP 400 até a entrega
+                da notificação) segue <strong>pendente de confirmação</strong>. A cadência de 15
+                minutos somada à margem de 5 minutos de atualização do histórico impede inferir um
+                SLA fixo de 15 minutos. Também seguem pendentes: MTTD antes/depois, quantidade de
+                envios recuperados, completude da coleta e um incidente crítico de produção validado
+                ponta a ponta. Além disso, HTTP 200 comprova apenas a resposta da chamada — gravação
+                efetiva do opt-in e entrega no aparelho exigem eventos próprios.
+              </p>
+            </div>
+
+            <div class="panel">
+              <h3 class="panel-title">Próximos passos de evolução</h3>
+              <ul>
+                <li>Medir latência em três trechos (evento → coleta, coleta → fila e fila → entrega), acompanhando p50 e p95 por BU.</li>
+                <li>Correlacionar o trace da jornada com logs da integração por identificador técnico, sem dados de contato.</li>
+                <li>Criar regras dedicadas para falhas de baixo volume (&lt;20 chamadas) e silêncios de coleta.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <nav class="case-pager" aria-label="Navegação entre cases">
+          <a class="pager-link" href="02-faixas-engajamento.html">
+            <span class="pager-dir">← Case anterior</span>
+            <span class="pager-name">02 · Faixas de engajamento multicanal</span>
+          </a>
+          <a class="btn btn--secondary btn--sm" href="../index.html#matriz">Ver matriz</a>
+          <a class="pager-link pager-link--next" href="04-grupo-controle-convite.html">
+            <span class="pager-dir">Próximo case →</span>
+            <span class="pager-name">04 · Grupo controle em 12 BUs</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Erick Ferreira Aleixo</strong>
+        <p class="footer-note">Case 03 · Portfólio CRM &amp; Salesforce Marketing Cloud · Dados anonimizados.</p>
+      </div>
+      <nav class="footer-links" aria-label="Navegação rápida no rodapé">
+        <a href="../index.html">Início</a>
+        <a href="01-warmup-report.html">Case 01</a>
+        <a href="02-faixas-engajamento.html">Case 02</a>
+        <a href="04-grupo-controle-convite.html">Case 04</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Arquivos privados e pacotes brutos nunca devem entrar no repositório público
+FONTES-INTERNAS.md
+*fontes-internas*
+*.zip
+.env
+.env.*
+
+# Sistema operacional e editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

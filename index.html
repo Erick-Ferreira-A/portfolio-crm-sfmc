@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Erick Ferreira Aleixo — Portfólio | Analista de CRM e Salesforce Marketing Cloud</title>
+  <meta name="description" content="Portfólio profissional de Erick Ferreira Aleixo com quatro cases sanitizados de Salesforce Marketing Cloud, SQL, automação, operação multicanal, observabilidade e mensuração." />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Início — Erick Ferreira Aleixo">
+        <span class="brand-mark" aria-hidden="true">EA</span>
+        <span>
+          Erick Ferreira Aleixo
+          <span class="brand-sub">CRM Tech · Salesforce Marketing Cloud</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegação principal">
+        <a class="nav-link" href="#cases">Cases</a>
+        <a class="nav-link" href="#matriz">Competências</a>
+        <a class="nav-link" href="#perfil">Perfil &amp; Stack</a>
+        <a class="nav-link" href="#metodologia">Contato</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" title="Alternar tema claro e escuro">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-label">Escuro</span>
+        </button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-mobile" aria-label="Abrir menu de navegação">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav-mobile" id="nav-mobile" aria-label="Navegação mobile">
+      <ul class="nav-mobile-list">
+        <li><a href="#cases">Os 4 Cases</a></li>
+        <li><a href="#matriz">Matriz de Competências</a></li>
+        <li><a href="#perfil">Perfil Profissional &amp; Stack</a></li>
+        <li><a href="#metodologia">Privacidade &amp; Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo-principal">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="hero-role">
+              <span class="badge badge--info">Analista de CRM Tech · Salesforce Marketing Cloud</span>
+              <span class="badge badge--neutral">São Paulo, SP · Híbrido ou Remoto</span>
+            </div>
+
+            <h1>Analista de CRM com experiência em Salesforce Marketing Cloud, dados e automação</h1>
+
+            <p class="hero-lead">
+              Sou <strong>Erick Ferreira Aleixo</strong>, profissional de CRM Tech com atuação em
+              <strong>Salesforce Marketing Cloud</strong>, <strong>SQL</strong>, qualidade de dados,
+              operação multicanal e mensuração de resultados. Este portfólio reúne quatro entregas
+              documentadas de operações B2C multi-BU, com arquitetura, SQL sanitizado, evidências
+              visuais e leitura clara dos limites de cada indicador.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn--primary" href="#cases">Explorar os 4 cases</a>
+              <a class="btn btn--secondary" href="#matriz">Ver competências</a>
+              <a class="btn btn--secondary" href="#perfil">Perfil e stack técnica</a>
+            </div>
+          </div>
+
+          <!-- Fluxograma assinatura inspirado na identidade do LinkedIn -->
+          <div class="hero-visual" aria-label="Esquema ilustrativo de fluxo CRM: Dados, SQL, Automação e Decisão">
+            <div class="hero-visual-header">
+              <span>ARQUITETURA DE OPERAÇÃO CRM</span>
+              <span class="badge badge--positive">SFMC · Multi-BU</span>
+            </div>
+            <svg class="hero-flow-svg" viewBox="0 0 460 204" role="img" aria-label="Fluxo técnico de CRM: Data Views e Bases alimentam SQL e Regras, que executam Automações e Jornadas multicanal e geram Relatórios, Alertas e Decisões.">
+              <defs>
+                <marker id="arrow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-sky)"></path>
+                </marker>
+              </defs>
+
+              <!-- Linhas conectoras -->
+              <line x1="134" y1="54" x2="164" y2="54" stroke="var(--accent-sky)" stroke-width="2" marker-end="url(#arrow-head)"></line>
+              <line x1="294" y1="54" x2="324" y2="54" stroke="var(--accent-sky)" stroke-width="2" marker-end="url(#arrow-head)"></line>
+              <line x1="230" y1="90" x2="230" y2="122" stroke="var(--accent-sky)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow-head)"></line>
+              <line x1="134" y1="156" x2="164" y2="156" stroke="var(--accent-sky)" stroke-width="2" marker-end="url(#arrow-head)"></line>
+              <line x1="294" y1="156" x2="324" y2="156" stroke="var(--accent-sky)" stroke-width="2" marker-end="url(#arrow-head)"></line>
+
+              <!-- Nó 1: Fontes -->
+              <rect x="6" y="18" width="128" height="72" rx="10" fill="var(--surface-subtle)" stroke="var(--border-strong)"></rect>
+              <text x="70" y="42" text-anchor="middle" fill="var(--primary)" font-size="10.5" font-weight="700">FONTES</text>
+              <text x="70" y="60" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">Data Views</text>
+              <text x="70" y="76" text-anchor="middle" fill="var(--text-muted)" font-size="9.8">DEs · API · ENT.</text>
+
+              <!-- Nó 2: SQL -->
+              <rect x="166" y="18" width="128" height="72" rx="10" fill="var(--surface-subtle)" stroke="var(--primary)"></rect>
+              <text x="230" y="42" text-anchor="middle" fill="var(--primary)" font-size="10.5" font-weight="700">DADOS &amp; SQL</text>
+              <text x="230" y="60" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">Regras &amp; QA</text>
+              <text x="230" y="76" text-anchor="middle" fill="var(--text-muted)" font-size="9.8">Chaves · Limiares</text>
+
+              <!-- Nó 3: Automação -->
+              <rect x="326" y="18" width="128" height="72" rx="10" fill="var(--surface-subtle)" stroke="var(--border-strong)"></rect>
+              <text x="390" y="42" text-anchor="middle" fill="var(--primary)" font-size="10.5" font-weight="700">ORQUESTRAÇÃO</text>
+              <text x="390" y="60" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">Automation</text>
+              <text x="390" y="76" text-anchor="middle" fill="var(--text-muted)" font-size="9.8">Journey · Scripts</text>
+
+              <!-- Nó 4: Multicanal -->
+              <rect x="6" y="124" width="128" height="64" rx="10" fill="var(--surface-subtle)" stroke="var(--border)"></rect>
+              <text x="70" y="150" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">4 Canais</text>
+              <text x="70" y="168" text-anchor="middle" fill="var(--text-muted)" font-size="9.5">E-mail · WA · SMS · Push</text>
+
+              <!-- Nó 5: Governança -->
+              <rect x="166" y="124" width="128" height="64" rx="10" fill="var(--surface-subtle)" stroke="var(--border)"></rect>
+              <text x="230" y="150" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">Observabilidade</text>
+              <text x="230" y="168" text-anchor="middle" fill="var(--text-muted)" font-size="9.8">Alertas · Snapshots</text>
+
+              <!-- Nó 6: Resultado -->
+              <rect x="326" y="124" width="128" height="64" rx="10" fill="var(--primary-soft)" stroke="var(--primary)"></rect>
+              <text x="390" y="150" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="700">Decisão CRM</text>
+              <text x="390" y="168" text-anchor="middle" fill="var(--text-secondary)" font-size="9.8">KPIs · Relatoria</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Faixa de fatos verificados dos cases -->
+        <div class="hero-facts" aria-label="Resumo factual dos cases documentados">
+          <div class="fact-item">
+            <span class="fact-value">4 cases</span>
+            <span class="fact-label">SQL sanitizado, fluxos e evidências visuais</span>
+          </div>
+          <div class="fact-item">
+            <span class="fact-value">Multi-BU</span>
+            <span class="fact-label">Operações de 2 a 22 unidades no SFMC</span>
+          </div>
+          <div class="fact-item">
+            <span class="fact-value">4 canais</span>
+            <span class="fact-label">E-mail, WhatsApp, SMS e Push integrados</span>
+          </div>
+          <div class="fact-item">
+            <span class="fact-value">SQL &amp; Dados</span>
+            <span class="fact-label">Data Views, automações e mensuração</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Os 4 Cases -->
+    <section class="section" id="cases" aria-labelledby="cases-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Cases Documentados</span>
+          <h2 id="cases-heading">Quatro entregas de operação CRM, dados e mensuração</h2>
+          <p class="section-lead">
+            Cada case apresenta o problema de negócio, a arquitetura implementada no Salesforce
+            Marketing Cloud, verificações de qualidade, um trecho SQL sanitizado, evidência visual e
+            as lacunas de medição ainda pendentes.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filtrar cases por frente de competência">
+          <button type="button" class="filter-btn is-active" data-filter="todos" aria-pressed="true">Todos os 4 cases</button>
+          <button type="button" class="filter-btn" data-filter="entregabilidade" aria-pressed="false">Entregabilidade</button>
+          <button type="button" class="filter-btn" data-filter="dados-sql" aria-pressed="false">Dados &amp; Segmentação</button>
+          <button type="button" class="filter-btn" data-filter="observabilidade" aria-pressed="false">Observabilidade</button>
+          <button type="button" class="filter-btn" data-filter="mensuracao" aria-pressed="false">Mensuração &amp; Controle</button>
+        </div>
+
+        <div class="cases-grid">
+          <!-- Case 1 -->
+          <article class="case-card" data-tags="entregabilidade dados-sql">
+            <div class="case-card-top">
+              <span class="case-num">CASE 01</span>
+              <span class="case-scale">Grande locadora de veículos · Multi-BU (2 verticais) · Diário (09h09 BRT)</span>
+            </div>
+
+            <h3 class="case-card-title">
+              <a href="cases/01-warmup-report.html">Report automatizado de warm-up por provedor (multi-BU)</a>
+            </h3>
+
+            <p class="case-card-summary">
+              Leitura diária de D−1 em horário de Brasília por grupo de provedor (Gmail, Microsoft e
+              Outros), conectando volume, categorias de bounce e engajamento para apoiar decisões de
+              evolução de envio em arquitetura isolada multi-BU.
+            </p>
+
+            <div class="case-kpi-box case-kpi-box--positive">
+              <div class="case-kpi-head">
+                <span class="case-kpi-value num">~70 mil envios/dia monitorados em 2 verticais</span>
+                <span class="badge badge--positive">Produção · Diário</span>
+              </div>
+              <p class="case-kpi-note">
+                Sinalizou atenção em Gmail (6,00% de abertura com 0 bounce na Vertical A) frente a
+                31,60% na Vertical B, e 38,30%–45,55% em Microsoft com bounce de 0,0% a 0,1%.
+              </p>
+            </div>
+
+            <div class="case-card-footer">
+              <div class="chips" aria-label="Tecnologias do Case 1">
+                <span class="chip">Data Views</span>
+                <span class="chip">SQL</span>
+                <span class="chip">AMPscript</span>
+                <span class="chip">HTML</span>
+              </div>
+              <a class="card-cta" href="cases/01-warmup-report.html">Ler case completo →</a>
+            </div>
+          </article>
+
+          <!-- Case 2 -->
+          <article class="case-card" data-tags="dados-sql">
+            <div class="case-card-top">
+              <span class="case-num">CASE 02</span>
+              <span class="case-scale">Rede nacional de shopping centers · 22 filhas + BU central · Semanal</span>
+            </div>
+
+            <h3 class="case-card-title">
+              <a href="cases/02-faixas-engajamento.html">Faixas de engajamento multicanal em 22 unidades e consolidado central</a>
+            </h3>
+
+            <p class="case-card-summary">
+              Classificação semanal em 4 grupos e 18 subfaixas a partir de sinais de e-mail, SMS,
+              push e WhatsApp, combinando visão operacional local por unidade e fechamento
+              corporativo deduplicado na BU central.
+            </p>
+
+            <div class="case-kpi-box">
+              <div class="case-kpi-head">
+                <span class="case-kpi-value num">Mais de 4 milhões de clientes contactáveis classificados</span>
+                <span class="badge badge--info">Multi-BU · 4 canais</span>
+              </div>
+              <p class="case-kpi-note">
+                14,2% Quente · 3,6% Esfriando · 6,6% Dormente · 75,6% Inativo. Diagnóstico posterior
+                mostrou que 95,03% da base sem engajamento já possuía algum envio identificado.
+              </p>
+            </div>
+
+            <div class="case-card-footer">
+              <div class="chips" aria-label="Tecnologias do Case 2">
+                <span class="chip">SQL Incremental</span>
+                <span class="chip">ENT. DEs</span>
+                <span class="chip">4 Canais</span>
+                <span class="chip">Identidade</span>
+              </div>
+              <a class="card-cta" href="cases/02-faixas-engajamento.html">Ler case completo →</a>
+            </div>
+          </article>
+
+          <!-- Case 3 -->
+          <article class="case-card" data-tags="observabilidade dados-sql">
+            <div class="case-card-top">
+              <span class="case-num">CASE 03</span>
+              <span class="case-scale">Grande locadora de veículos · 8 BUs · A cada 15 min</span>
+            </div>
+
+            <h3 class="case-card-title">
+              <a href="cases/03-monitor-optin-whatsapp.html">Monitor de HTTP 400 na Custom Opt-in de WhatsApp</a>
+            </h3>
+
+            <p class="case-card-summary">
+              Automação executada a cada 15 minutos em oito BUs sobre o Journey History REST para
+              detectar concentrações de HTTP 400 que passam despercebidas como <code>Warning</code>,
+              com máquina de estado de incidente e supressão de alertas repetidos.
+            </p>
+
+            <div class="case-kpi-box case-kpi-box--warning">
+              <div class="case-kpi-head">
+                <span class="case-kpi-value num">8 agendas ativas (15 min) · Limiar ≥ 20 chamadas e ≥ 90% 400</span>
+                <span class="badge badge--warning">Print: homologação simulada</span>
+              </div>
+              <p class="case-kpi-note">
+                Recuperação de 97,8% de HTTP 200 após ajuste de endpoint no diagnóstico. Cenário
+                simulado (18/20 = 90%) validado; latência real em produção segue pendente.
+              </p>
+            </div>
+
+            <div class="case-card-footer">
+              <div class="chips" aria-label="Tecnologias do Case 3">
+                <span class="chip">Journey History REST</span>
+                <span class="chip">Script Activity</span>
+                <span class="chip">SQL</span>
+                <span class="chip">Verification</span>
+              </div>
+              <a class="card-cta" href="cases/03-monitor-optin-whatsapp.html">Ler case completo →</a>
+            </div>
+          </article>
+
+          <!-- Case 4 -->
+          <article class="case-card" data-tags="mensuracao dados-sql">
+            <div class="case-card-top">
+              <span class="case-num">CASE 04</span>
+              <span class="case-scale">Rede nacional de shopping centers · 12 BUs · Diário (18h BRT)</span>
+            </div>
+
+            <h3 class="case-card-title">
+              <a href="cases/04-grupo-controle-convite.html">Mensuração diária de grupo controle em 12 BUs e relatoria executiva</a>
+            </h3>
+
+            <p class="case-card-summary">
+              Nove queries sequenciais por BU para auditar controles expostos ao convite, separar
+              braços limpos, gravar snapshots diários e alimentar um PowerPoint executivo com
+              comparativo consolidado e 12 visões locais.
+            </p>
+
+            <div class="case-kpi-box case-kpi-box--warning">
+              <div class="case-kpi-head">
+                <span class="case-kpi-value num">11,56% tratamento vs. 4,05% controle (+7,52 p.p.)</span>
+                <span class="badge badge--warning">Corte descritivo · Contaminação</span>
+              </div>
+              <p class="case-kpi-note">
+                Razão descritiva de 2,86× no corte do PowerPoint, após excluir 87,2% do controle
+                histórico exposto ao convite — fator que restringe atribuição causal.
+              </p>
+            </div>
+
+            <div class="case-card-footer">
+              <div class="chips" aria-label="Tecnologias do Case 4">
+                <span class="chip">Grupo Controle</span>
+                <span class="chip">9 Queries/BU</span>
+                <span class="chip">Snapshots</span>
+                <span class="chip">PowerPoint</span>
+              </div>
+              <a class="card-cta" href="cases/04-grupo-controle-convite.html">Ler case completo →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Matriz de Competências -->
+    <section class="section section--alt" id="matriz" aria-labelledby="matriz-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Competências</span>
+          <h2 id="matriz-heading">Matriz de competências</h2>
+          <p class="section-lead">
+            Visão direta de como cada case aplica dados, SQL, automação, operação multicanal,
+            observabilidade e mensuração no dia a dia de CRM.
+          </p>
+        </div>
+
+        <!-- Versão Desktop: Tabela comparativa -->
+        <div class="matrix-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Competência</th>
+                <th scope="col"><a href="cases/01-warmup-report.html">1. Warm-up</a></th>
+                <th scope="col"><a href="cases/02-faixas-engajamento.html">2. Faixas de engajamento</a></th>
+                <th scope="col"><a href="cases/03-monitor-optin-whatsapp.html">3. Opt-in WhatsApp</a></th>
+                <th scope="col"><a href="cases/04-grupo-controle-convite.html">4. Grupo controle</a></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Dados e SQL</th>
+                <td>Data Views, chaves compostas e agregação pré-junção</td>
+                <td>Identidade, histórico, carga incremental e catálogo de faixas</td>
+                <td>Janelas fechadas, limiar e máquina de estado de incidentes</td>
+                <td>Tracking, coortes, reconciliação de braços e snapshots diários</td>
+              </tr>
+              <tr>
+                <th scope="row">Estratégia e ciclo de vida</th>
+                <td>Aumento de volume guiado por sinais de entregabilidade</td>
+                <td>Segmentação por recência para orientar reativação</td>
+                <td>Continuidade operacional de jornadas com etapa de opt-in</td>
+                <td>Mensuração de adesão ao programa de relacionamento</td>
+              </tr>
+              <tr>
+                <th scope="row">Multicanalidade e operação</th>
+                <td>E-mail e leitura segmentada por grupo de provedor</td>
+                <td>E-mail, SMS, push e WhatsApp integrados em recência única</td>
+                <td>Custom REST no Journey Builder, WhatsApp e alerta por e-mail</td>
+                <td>Tracking do convite e cruzamento com fontes de adesão</td>
+              </tr>
+              <tr>
+                <th scope="row">Analytics e relatoria</th>
+                <td>Report diário com taxas, denominadores e regras de leitura</td>
+                <td>Distribuição por grupo e diagnóstico de cobertura de envios</td>
+                <td>Taxa HTTP e contexto técnico acionável para triagem</td>
+                <td>Comparação descritiva, PowerPoint executivo e leitura de viés</td>
+              </tr>
+              <tr>
+                <th scope="row">Observabilidade e proatividade</th>
+                <td>Estados de atenção e crítico com aviso para amostras pequenas</td>
+                <td>Separação entre recência conhecida, ausência de sinal e cobertura</td>
+                <td>Coleta a cada 15 min, fila condicional e supressão de repetição</td>
+                <td>Auditoria de controles expostos e acompanhamento diário</td>
+              </tr>
+              <tr>
+                <th scope="row">Escala multi-BU</th>
+                <td class="num"><strong>2 BUs</strong></td>
+                <td class="num"><strong>22 filhas + BU central</strong></td>
+                <td class="num"><strong>8 BUs</strong></td>
+                <td class="num"><strong>12 BUs</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Versão Mobile: Cartões por competência -->
+        <div class="matrix-mobile" aria-label="Matriz de competências em formato mobile">
+          <div class="matrix-card">
+            <h3 class="matrix-card-title">Dados e SQL</h3>
+            <ul class="matrix-card-list">
+              <li><a href="cases/01-warmup-report.html">1. Warm-up:</a> Data Views, chaves compostas e agregação pré-junção.</li>
+              <li><a href="cases/02-faixas-engajamento.html">2. Faixas:</a> Identidade, histórico, carga incremental e catálogo.</li>
+              <li><a href="cases/03-monitor-optin-whatsapp.html">3. Opt-in WhatsApp:</a> Janelas fechadas, limiar e estado de incidentes.</li>
+              <li><a href="cases/04-grupo-controle-convite.html">4. Grupo controle:</a> Tracking, coortes, reconciliação e snapshots.</li>
+            </ul>
+          </div>
+
+          <div class="matrix-card">
+            <h3 class="matrix-card-title">Estratégia e ciclo de vida</h3>
+            <ul class="matrix-card-list">
+              <li><a href="cases/01-warmup-report.html">1. Warm-up:</a> Aumento de volume guiado por sinais de entregabilidade.</li>
+              <li><a href="cases/02-faixas-engajamento.html">2. Faixas:</a> Segmentação por recência para orientar reativação.</li>
+              <li><a href="cases/03-monitor-optin-whatsapp.html">3. Opt-in WhatsApp:</a> Continuidade de jornadas com etapa de opt-in.</li>
+              <li><a href="cases/04-grupo-controle-convite.html">4. Grupo controle:</a> Mensuração de adesão ao programa.</li>
+            </ul>
+          </div>
+
+          <div class="matrix-card">
+            <h3 class="matrix-card-title">Multicanalidade e operação</h3>
+            <ul class="matrix-card-list">
+              <li><a href="cases/01-warmup-report.html">1. Warm-up:</a> E-mail e leitura segmentada por provedor.</li>
+              <li><a href="cases/02-faixas-engajamento.html">2. Faixas:</a> E-mail, SMS, push e WhatsApp.</li>
+              <li><a href="cases/03-monitor-optin-whatsapp.html">3. Opt-in WhatsApp:</a> REST no Journey Builder, WhatsApp e aviso por e-mail.</li>
+              <li><a href="cases/04-grupo-controle-convite.html">4. Grupo controle:</a> Tracking do convite e fontes de adesão.</li>
+            </ul>
+          </div>
+
+          <div class="matrix-card">
+            <h3 class="matrix-card-title">Analytics e relatoria</h3>
+            <ul class="matrix-card-list">
+              <li><a href="cases/01-warmup-report.html">1. Warm-up:</a> Report diário com taxas e denominadores.</li>
+              <li><a href="cases/02-faixas-engajamento.html">2. Faixas:</a> Distribuição por grupo e diagnóstico de cobertura.</li>
+              <li><a href="cases/03-monitor-optin-whatsapp.html">3. Opt-in WhatsApp:</a> Taxa HTTP e contexto de diagnóstico.</li>
+              <li><a href="cases/04-grupo-controle-convite.html">4. Grupo controle:</a> Comparação descritiva, PowerPoint e leitura de viés.</li>
+            </ul>
+          </div>
+
+          <div class="matrix-card">
+            <h3 class="matrix-card-title">Observabilidade e proatividade</h3>
+            <ul class="matrix-card-list">
+              <li><a href="cases/01-warmup-report.html">1. Warm-up:</a> Estados de atenção e crítico + aviso para &lt;100 envios.</li>
+              <li><a href="cases/02-faixas-engajamento.html">2. Faixas:</a> Identificação de ausência de sinal e limites de cobertura.</li>
+              <li><a href="cases/03-monitor-optin-whatsapp.html">3. Opt-in WhatsApp:</a> Coleta a cada 15 min, fila e supressão de repetição.</li>
+              <li><a href="cases/04-grupo-controle-convite.html">4. Grupo controle:</a> Auditoria de exposição e acompanhamento diário.</li>
+            </ul>
+          </div>
+
+          <div class="matrix-card">
+            <h3 class="matrix-card-title">Escala multi-BU</h3>
+            <ul class="matrix-card-list">
+              <li><a href="cases/01-warmup-report.html">1. Warm-up:</a> <strong>2 BUs</strong></li>
+              <li><a href="cases/02-faixas-engajamento.html">2. Faixas:</a> <strong>22 filhas + BU central</strong></li>
+              <li><a href="cases/03-monitor-optin-whatsapp.html">3. Opt-in WhatsApp:</a> <strong>8 BUs</strong></li>
+              <li><a href="cases/04-grupo-controle-convite.html">4. Grupo controle:</a> <strong>12 BUs</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Perfil Profissional, Trajetória e Stack -->
+    <section class="section" id="perfil" aria-labelledby="perfil-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Perfil &amp; Competências</span>
+          <h2 id="perfil-heading">Atuação em CRM Tech, dados e automação aplicada</h2>
+          <p class="section-lead">
+            Visão combinada de engenharia de dados no SFMC, regras de negócio com Marketing e
+            Tecnologia e disciplina operacional em ambientes multi-indústria B2B e B2C.
+          </p>
+        </div>
+
+        <div class="profile-grid">
+          <div>
+            <div class="panel">
+              <h3 class="panel-title">Trajetória profissional</h3>
+              <ul class="timeline">
+                <li>
+                  <span class="timeline-period">Jul. 2026 — Atual · Tempo integral</span>
+                  <h4 class="timeline-role">Analista de Salesforce Marketing Cloud Júnior (CRM Tech)</h4>
+                  <p class="timeline-desc">
+                    Atuação em Email Studio, Mobile Studio, Journey Builder, Automation Studio,
+                    Content Builder, Web Studio, Analytics Builder e Setup. Desenvolvimento de
+                    consultas SQL, higienização e clusterização de bases, integrações (GCP, Data
+                    Cloud, SFTP/FTP e APIs), warm-up de domínio/IP, jornadas multicanal e automação
+                    operacional apoiada por Installed Packages, MCP de Marketing Cloud e IA.
+                  </p>
+                </li>
+                <li>
+                  <span class="timeline-period">Out. 2025 — Jun. 2026 · Estágio</span>
+                  <h4 class="timeline-role">Estágio em CRM Tech (Salesforce Marketing Cloud)</h4>
+                  <p class="timeline-desc">
+                    Desenvolvimento de jornadas, segmentações de audiência, e-mails HTML com
+                    AMPscript, landing pages, checklists de QA pré-disparo e documentação de
+                    processos em operações B2B e B2C de grande porte (setores de mobilidade,
+                    shopping centers, educação, saúde, varejo/moda e tecnologia).
+                  </p>
+                </li>
+                <li>
+                  <span class="timeline-period">Abr. 2024 — Fev. 2025 · Setor Público</span>
+                  <h4 class="timeline-role">Encarregado de Setor de Patrimônio e Almoxarifado</h4>
+                  <p class="timeline-desc">
+                    Base prévia em governança administrativa, documentação rigorosa de processos,
+                    validação de entradas/saídas, controle cadastral de ativos e pesquisas de preços
+                    sob a Lei nº 14.133.
+                  </p>
+                </li>
+              </ul>
+            </div>
+
+            <div class="panel">
+              <h3 class="panel-title">Formação acadêmica</h3>
+              <p>
+                <strong>Bacharelado em Ciência da Computação</strong> — UNASP (em andamento),
+                aprofundando fundamentos de bancos de dados, estruturas, integrações e engenharia
+                aplicados ao ecossistema de CRM.
+              </p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 class="panel-title">Stack técnica e frentes de atuação</h3>
+            <div class="stack-groups">
+              <div class="stack-group">
+                <h4>Salesforce Marketing Cloud</h4>
+                <div class="chips">
+                  <span class="chip">Automation Studio</span>
+                  <span class="chip">Journey Builder</span>
+                  <span class="chip">Email Studio</span>
+                  <span class="chip">Mobile Studio</span>
+                  <span class="chip">Content Builder</span>
+                  <span class="chip">Web Studio</span>
+                  <span class="chip">Analytics Builder</span>
+                  <span class="chip">Setup &amp; SSL</span>
+                </div>
+              </div>
+
+              <div class="stack-group">
+                <h4>Dados, SQL &amp; Integrações</h4>
+                <div class="chips">
+                  <span class="chip">SQL (SFMC)</span>
+                  <span class="chip">Data Views</span>
+                  <span class="chip">Data Extensions / ENT.</span>
+                  <span class="chip">Salesforce Data Cloud</span>
+                  <span class="chip">GCP → SFMC</span>
+                  <span class="chip">SFTP / FTP</span>
+                  <span class="chip">APIs REST &amp; Entry Sources</span>
+                </div>
+              </div>
+
+              <div class="stack-group">
+                <h4>Canais &amp; Personalização</h4>
+                <div class="chips">
+                  <span class="chip">E-mail HTML</span>
+                  <span class="chip">AMPscript</span>
+                  <span class="chip">CloudPages</span>
+                  <span class="chip">WhatsApp</span>
+                  <span class="chip">SMS</span>
+                  <span class="chip">Push &amp; In-App</span>
+                  <span class="chip">Warm-up IP/Domínio</span>
+                </div>
+              </div>
+
+              <div class="stack-group">
+                <h4>Governança, QA &amp; IA no Ofício</h4>
+                <div class="chips">
+                  <span class="chip">QA Pré-disparo</span>
+                  <span class="chip">Higienização de Base</span>
+                  <span class="chip">Grupo Controle &amp; KPIs</span>
+                  <span class="chip">Installed Packages</span>
+                  <span class="chip">MCP SFMC + IA</span>
+                  <span class="chip">Documentação Técnica</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metodologia, Confidencialidade e Contato -->
+    <section class="section section--alt" id="metodologia" aria-labelledby="metodologia-heading">
+      <div class="container">
+        <div class="two-col">
+          <div class="callout">
+            <h2 class="callout-title" id="metodologia-heading">Política de confidencialidade e rigor metodológico</h2>
+            <p>
+              Todos os nomes reais de clientes, Business Units, pessoas, domínios, IDs técnicos e
+              ativos proprietários foram omitidos ou substituídos por rótulos genéricos. Os exemplos
+              de SQL são trechos sanitizados e os recortes quantitativos preservam os limites de
+              rastreamento, amostras pequenas, ambientes simulados e pontos pendentes de validação.
+            </p>
+          </div>
+
+          <div class="panel" id="contato">
+            <h3 class="panel-title">Contato e revisão técnica</h3>
+            <p style="margin-bottom: 14px;">
+              Disponível para conversas técnicas sobre operações de Salesforce Marketing Cloud,
+              arquitetura de dados em CRM, SQL, entregabilidade, automação e mensuração.
+            </p>
+            <div class="chips" style="margin-bottom: 14px;">
+              <span class="chip">São Paulo, SP</span>
+              <span class="chip">Modelo híbrido ou remoto</span>
+              <span class="chip">Analista de CRM · CRM Tech</span>
+            </div>
+            <div class="hero-actions" style="padding-top: 2px;">
+              <a class="btn btn--secondary btn--sm" href="https://github.com/Erick-Ferreira-A" target="_blank" rel="noopener noreferrer">GitHub · Erick-Ferreira-A ↗</a>
+              <a class="btn btn--primary btn--sm" href="#cases">Revisar os 4 cases</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Erick Ferreira Aleixo</strong>
+        <p class="footer-note">Portfólio profissional de CRM &amp; Salesforce Marketing Cloud · Conteúdo 100% sanitizado.</p>
+      </div>
+      <nav class="footer-links" aria-label="Links dos cases no rodapé">
+        <a href="cases/01-warmup-report.html">Case 01</a>
+        <a href="cases/02-faixas-engajamento.html">Case 02</a>
+        <a href="cases/03-monitor-optin-whatsapp.html">Case 03</a>
+        <a href="cases/04-grupo-controle-convite.html">Case 04</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
