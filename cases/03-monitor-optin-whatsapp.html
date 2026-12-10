@@ -66,7 +66,7 @@
 
         <div class="hero-role" style="margin-bottom: 12px;">
           <span class="case-num">CASE 03</span>
-          <span class="badge badge--warning">Observabilidade · 8 BUs · 15 min · Latência real pendente</span>
+          <span class="badge badge--info">Observabilidade · 8 BUs · A cada 15 min</span>
         </div>
 
         <h1>Monitoramento de HTTP 400 na Custom Opt-in de WhatsApp</h1>
@@ -77,8 +77,8 @@
 
         <div class="meta-grid" aria-label="Ficha técnica do projeto">
           <div class="meta-item">
-            <span class="meta-label">Setor &amp; Escala</span>
-            <span class="meta-value">Grande locadora de veículos · B2C, 8 BUs</span>
+            <span class="meta-label">Foco &amp; Escala</span>
+            <span class="meta-value">Observabilidade e confiabilidade de opt-in WhatsApp · 8 BUs</span>
           </div>
           <div class="meta-item">
             <span class="meta-label">Módulos SFMC</span>
@@ -404,43 +404,56 @@ WHERE (m.IdLote = l.IdLote AND (i.IdLote IS NULL OR i.IdLote &lt;&gt; l.IdLote))
           </figure>
         </section>
 
-        <!-- Resultados, Lacunas e Evolução -->
+        <!-- Resultados e Ganhos -->
         <section class="case-section" aria-labelledby="sec-resultados">
           <div class="case-section-head">
             <span class="case-section-num">06</span>
-            <h2 id="sec-resultados">Resultados confirmados, latência pendente e evolução</h2>
+            <h2 id="sec-resultados">Resultados e ganhos da entrega</h2>
           </div>
 
           <div class="panel">
-            <h3 class="panel-title">Evidências quantitativas confirmadas (em proporção e cadência)</h3>
+            <h3 class="panel-title">Evidências quantitativas confirmadas</h3>
             <ul>
               <li><strong>Cobertura operacional:</strong> <strong>8 agendas conferidas ativas</strong> executando a cada <strong>15 minutos</strong>.</li>
-              <li><strong>Recorte de diagnóstico e recuperação:</strong> em janela diagnóstica de 30 minutos, observou-se <strong>67,5% de HTTP 400</strong> contra <strong>32,5% de HTTP 200</strong> (com dois fluxos falhando em todas as chamadas daquela janela). Após o ajuste de endpoint em uma jornada, a nova versão atingiu <strong>97,8% de HTTP 200</strong> no recorte de recuperação.</li>
-              <li><strong>Validação de homologação:</strong> o cenário normal (baixa taxa de erro) gerou <strong>zero destinatários</strong> na fila; o cenário crítico simulado (<strong>18 HTTP 400 em 20 chamadas = 90%</strong>) gerou e-mail entregue e também foi homologado no encaminhamento dedicado.</li>
+              <li><strong>Diagnóstico e recuperação:</strong> em janela diagnóstica de 30 minutos, observou-se <strong>67,5% de HTTP 400</strong> contra <strong>32,5% de HTTP 200</strong>. Após o ajuste de endpoint em uma jornada, a nova versão atingiu <strong>97,8% de HTTP 200</strong> no recorte de recuperação.</li>
+              <li><strong>Validação de homologação (dados simulados):</strong> o cenário normal gerou <strong>zero destinatários</strong> na fila; o cenário crítico simulado (<strong>18 HTTP 400 em 20 chamadas = 90%</strong>) disparou e entregou o alerta (também homologado no encaminhamento central). A medição de latência ponta a ponta em incidente real de produção ainda não foi registrada.</li>
             </ul>
           </div>
 
-          <div class="two-col">
-            <div class="callout callout--warning">
-              <h3 class="callout-title">Lacunas de evidência (latência real em produção pendente)</h3>
-              <p>
-                A <strong>latência real em produção</strong> (do primeiro erro HTTP 400 até a entrega
-                da notificação) segue <strong>pendente de confirmação</strong>. A cadência de 15
-                minutos somada à margem de 5 minutos de atualização do histórico impede inferir um
-                SLA fixo de 15 minutos. Também seguem pendentes: MTTD antes/depois, quantidade de
-                envios recuperados, completude da coleta e um incidente crítico de produção validado
-                ponta a ponta. Além disso, HTTP 200 comprova apenas a resposta da chamada — gravação
-                efetiva do opt-in e entrega no aparelho exigem eventos próprios.
-              </p>
+          <div class="gains-box">
+            <div class="gains-header">
+              <h3 class="gains-title">Ganhos para a operação e o negócio</h3>
+              <span class="badge badge--positive">Atuação proativa e consultiva</span>
             </div>
-
-            <div class="panel">
-              <h3 class="panel-title">Próximos passos de evolução</h3>
-              <ul>
-                <li>Medir latência em três trechos (evento → coleta, coleta → fila e fila → entrega), acompanhando p50 e p95 por BU.</li>
-                <li>Correlacionar o trace da jornada com logs da integração por identificador técnico, sem dados de contato.</li>
-                <li>Criar regras dedicadas para falhas de baixo volume (&lt;20 chamadas) e silêncios de coleta.</li>
-              </ul>
+            <div class="gains-grid">
+              <div class="gain-item">
+                <h4>Mais confiança na operação de WhatsApp</h4>
+                <p>
+                  Elimina o ponto cego de falhas HTTP 400 mascaradas como <code>Warning</code> no
+                  histórico das jornadas, dando segurança contínua sobre a saúde da integração.
+                </p>
+              </div>
+              <div class="gain-item">
+                <h4>Postura proativa junto ao cliente</h4>
+                <p>
+                  O time deixa de depender do cliente acionar a consultoria reclamando que os
+                  disparos não chegaram — o alerta sinaliza a anomalia internamente antes.
+                </p>
+              </div>
+              <div class="gain-item">
+                <h4>Acionamento rápido de infraestrutura</h4>
+                <p>
+                  Com unidade, jornada, versão, janela e taxa de erro já consolidados no e-mail, o
+                  time age direto no problema e aciona a Infraestrutura ou responsáveis sem perder tempo.
+                </p>
+              </div>
+              <div class="gain-item">
+                <h4>Alertas limpos sem ruído operacional</h4>
+                <p>
+                  A supressão de avisos repetidos enquanto o incidente segue aberto evita fadiga de
+                  notificações e reabilita o alerta apenas após duas janelas saudáveis consecutivas.
+                </p>
+              </div>
             </div>
           </div>
         </section>
@@ -464,7 +477,7 @@ WHERE (m.IdLote = l.IdLote AND (i.IdLote IS NULL OR i.IdLote &lt;&gt; l.IdLote))
     <div class="container footer-inner">
       <div>
         <strong>Erick Ferreira Aleixo</strong>
-        <p class="footer-note">Case 03 · Portfólio CRM &amp; Salesforce Marketing Cloud · Dados anonimizados.</p>
+        <p class="footer-note">Case 03 · Portfólio autoral anonimizado, sem exposição de marcas ou dados sensíveis.</p>
       </div>
       <nav class="footer-links" aria-label="Navegação rápida no rodapé">
         <a href="../index.html">Início</a>

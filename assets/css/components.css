@@ -1412,11 +1412,88 @@
   color: var(--text-secondary);
 }
 
-/* ---- Dupla de cards (Lacunas + Evolução) ---- */
+/* ---- Dupla de cards e grade de Ganhos ---- */
 .two-col {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
+}
+
+.gains-box {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--positive-bg) 42%, var(--surface)) 0%, var(--surface) 55%);
+  border: 1px solid var(--positive-border);
+  border-top: 4px solid var(--positive);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.gains-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.gains-title {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.gains-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.gain-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--positive);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.gain-item h4 {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.gain-item p {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.contact-banner {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.contact-banner-copy {
+  max-width: 620px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contact-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 /* ---- Navegação entre Cases ---- */
@@ -1549,7 +1626,8 @@
 
   .cases-grid,
   .stack-groups,
-  .two-col {
+  .two-col,
+  .gains-grid {
     grid-template-columns: 1fr;
   }
 

@@ -27,7 +27,7 @@
         <a class="nav-link" href="#cases">Cases</a>
         <a class="nav-link" href="#matriz">Competências</a>
         <a class="nav-link" href="#perfil">Perfil &amp; Stack</a>
-        <a class="nav-link" href="#metodologia">Contato</a>
+        <a class="nav-link" href="#contato">Contato</a>
       </nav>
 
       <div class="header-actions">
@@ -46,7 +46,7 @@
         <li><a href="#cases">Os 4 Cases</a></li>
         <li><a href="#matriz">Competências utilizadas nos cases</a></li>
         <li><a href="#perfil">Perfil Profissional &amp; Stack</a></li>
-        <li><a href="#metodologia">Privacidade &amp; Contato</a></li>
+        <li><a href="#contato">Contato</a></li>
       </ul>
     </nav>
   </header>
@@ -155,9 +155,9 @@
           <span class="eyebrow">Cases Documentados</span>
           <h2 id="cases-heading">Quatro entregas de operação CRM, dados e mensuração</h2>
           <p class="section-lead">
-            Cada case apresenta o problema de negócio, a arquitetura implementada no Salesforce
-            Marketing Cloud, verificações de qualidade, um trecho SQL sanitizado, evidência visual e
-            as lacunas de medição ainda pendentes.
+            Cada case apresenta a dor operacional, a arquitetura implementada no Salesforce
+            Marketing Cloud, um trecho SQL sanitizado, evidência visual e os ganhos gerados para
+            a operação e o negócio.
           </p>
         </div>
 
@@ -266,7 +266,7 @@
                 <span class="badge badge--warning">Exemplo: homologação simulada</span>
               </div>
               <p class="case-kpi-note">
-                Cenário simulado (90% erro 400) validado com envio de alerta; latência real em produção segue pendente.
+                Alerta validado em cenário simulado (90% erro 400) e recuperação de 97,8% HTTP 200 após ajuste no diagnóstico.
               </p>
             </div>
 
@@ -300,10 +300,10 @@
             <div class="case-kpi-box case-kpi-box--warning">
               <div class="case-kpi-head">
                 <span class="case-kpi-value num">11,56% tratamento vs. 4,05% controle (+7,52 p.p.)</span>
-                <span class="badge badge--warning">Corte descritivo · Contaminação</span>
+                <span class="badge badge--info">12 BUs · Relatoria diária</span>
               </div>
               <p class="case-kpi-note">
-                Exemplo do corte executivo após excluir 87,2% de controle exposto — limitação preservada para atribuição causal.
+                Exemplo do corte executivo (leitura descritiva após auditoria que excluiu 87,2% de controles expostos).
               </p>
             </div>
 
@@ -578,36 +578,28 @@
       </div>
     </section>
 
-    <!-- Metodologia, Confidencialidade e Contato -->
-    <section class="section section--alt" id="metodologia" aria-labelledby="metodologia-heading">
+    <!-- Contato -->
+    <section class="section section--alt" id="contato" aria-labelledby="contato-heading">
       <div class="container">
-        <div class="two-col">
-          <div class="callout">
-            <h2 class="callout-title" id="metodologia-heading">Política de confidencialidade e rigor metodológico</h2>
+        <div class="contact-banner">
+          <div class="contact-banner-copy">
+            <span class="eyebrow">Contato</span>
+            <h2 id="contato-heading">Vamos conversar sobre CRM e Salesforce Marketing Cloud</h2>
             <p>
-              Todos os nomes reais de clientes, Business Units, pessoas, domínios, IDs técnicos e
-              ativos proprietários foram omitidos ou substituídos por rótulos genéricos. Os exemplos
-              de SQL são trechos sanitizados e os recortes quantitativos preservam os limites de
-              rastreamento, amostras pequenas, ambientes simulados e pontos pendentes de validação.
-            </p>
-          </div>
-
-          <div class="panel" id="contato">
-            <h3 class="panel-title">Contato e revisão técnica</h3>
-            <p style="margin-bottom: 14px;">
               Disponível para conversas técnicas sobre operações de Salesforce Marketing Cloud,
               arquitetura de dados em CRM, SQL, entregabilidade, automação e mensuração.
             </p>
-            <div class="chips" style="margin-bottom: 14px;">
+            <div class="chips" style="margin-top: 4px;">
               <span class="chip">São Paulo, SP</span>
               <span class="chip">Modelo híbrido ou remoto</span>
               <span class="chip">Analista de CRM · CRM Tech</span>
             </div>
-            <div class="hero-actions" style="padding-top: 2px;">
-              <a class="btn btn--primary btn--sm" href="https://www.linkedin.com/in/erick-ferreira-aleixo-12a185293" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-              <a class="btn btn--secondary btn--sm" href="https://github.com/Erick-Ferreira-A" target="_blank" rel="noopener noreferrer">GitHub · Erick-Ferreira-A ↗</a>
-              <a class="btn btn--secondary btn--sm" href="#cases">Revisar os 4 cases</a>
-            </div>
+          </div>
+
+          <div class="contact-banner-actions">
+            <a class="btn btn--primary" href="https://www.linkedin.com/in/erick-ferreira-aleixo-12a185293" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a class="btn btn--secondary" href="https://github.com/Erick-Ferreira-A" target="_blank" rel="noopener noreferrer">GitHub · Erick-Ferreira-A ↗</a>
+            <a class="btn btn--secondary" href="#cases">Revisar os 4 cases</a>
           </div>
         </div>
       </div>
@@ -618,7 +610,11 @@
     <div class="container footer-inner">
       <div>
         <strong>Erick Ferreira Aleixo</strong>
-        <p class="footer-note">Portfólio profissional de CRM &amp; Salesforce Marketing Cloud · Conteúdo 100% sanitizado.</p>
+        <p class="footer-note">
+          Portfólio autoral de CRM &amp; Salesforce Marketing Cloud. Todos os cases e evidências
+          foram anonimizados, sem exposição de marcas ou informações sensíveis de clientes ou
+          consultorias.
+        </p>
       </div>
       <nav class="footer-links" aria-label="Links dos cases no rodapé">
         <a href="cases/01-warmup-report.html">Case 01</a>
