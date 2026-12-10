@@ -1544,6 +1544,72 @@
   gap: 10px;
 }
 
+/* ---- Retrato no bloco Perfil ---- */
+.profile-card-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.profile-avatar {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--primary-border);
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+  background: var(--surface-subtle);
+}
+
+.profile-card-meta h3 {
+  font-size: 1.05rem;
+  margin-bottom: 2px;
+}
+
+.profile-card-meta p {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+/* ---- Nota de bastidor (coluna lateral no desktop, abaixo no mobile) ---- */
+.note-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(240px, 0.85fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.analyst-note {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent-sky);
+  border-radius: var(--radius-md);
+  padding: 15px 17px;
+  box-shadow: var(--shadow-sm);
+}
+
+.analyst-note-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.analyst-note p {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+
 /* ---- Navegação entre Cases ---- */
 .case-pager {
   margin-top: 12px;
@@ -1627,7 +1693,8 @@
 
   .hero-grid,
   .profile-grid,
-  .evidence-split {
+  .evidence-split,
+  .note-layout {
     grid-template-columns: 1fr;
   }
 

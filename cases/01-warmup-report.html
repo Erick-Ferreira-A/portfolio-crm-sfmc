@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Case 01 — Report automatizado de warm-up por provedor (multi-BU) | Erick Ferreira Aleixo</title>
   <meta name="description" content="Report automatizado de warm-up multi-BU no Salesforce Marketing Cloud: visibilidade diária em D−1 por provedor (Gmail, Microsoft e Outros) para acelerar aquecimento e recuperação de IP e domínio." />
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Case 01 — Report automatizado de warm-up por provedor (multi-BU)" />
+  <meta property="og:description" content="Leitura diária em D−1 por provedor no SFMC para dar visibilidade e autonomia no aquecimento de IP e domínio." />
+  <meta property="og:url" content="https://erick-ferreira-a.github.io/portfolio-crm-sfmc/cases/01-warmup-report.html" />
+  <meta property="og:image" content="https://erick-ferreira-a.github.io/portfolio-crm-sfmc/assets/img/og-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="../assets/css/tokens.css" />
   <link rel="stylesheet" href="../assets/css/base.css" />
   <link rel="stylesheet" href="../assets/css/components.css" />
@@ -188,12 +196,22 @@
             </div>
           </div>
 
-          <p>
-            No recorte recente acompanhado em duas contas ativas (<strong>cerca de 70 mil envios
-            identificados no dia</strong>), o report destacou atenção imediata em Gmail na
-            <strong>BU A</strong> (6,00% de abertura, com bounce zero) frente à <strong>BU B</strong>
-            (31,60%), mantendo Microsoft dentro da referência nas duas BUs:
-          </p>
+          <div class="note-layout">
+            <p>
+              No recorte recente acompanhado em duas contas ativas (<strong>cerca de 70 mil envios
+              identificados no dia</strong>), o report destacou atenção imediata em Gmail na
+              <strong>BU A</strong> (6,00% de abertura, com bounce zero) frente à <strong>BU B</strong>
+              (31,60%), mantendo Microsoft dentro da referência nas duas BUs.
+            </p>
+            <aside class="analyst-note" aria-label="Nota de bastidor">
+              <span class="analyst-note-label">Nota de bastidor</span>
+              <p>
+                Um cuidado essencial nesse report foi manter os três grupos sempre visíveis e
+                sinalizar amostras abaixo de 100 envios — assim fica claro o que é dia sem disparo
+                versus falha real antes de mexer no volume do aquecimento.
+              </p>
+            </aside>
+          </div>
 
           <div class="table-scroll">
             <table class="data-table">

@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Case 03 — Monitor de HTTP 400 na Custom Opt-in de WhatsApp | Erick Ferreira Aleixo</title>
   <meta name="description" content="Monitoramento a cada 15 minutos em oito BUs sobre o Journey History REST para detectar erros HTTP 400 na Custom Opt-in de WhatsApp, possibilitando atuação imediata e postura proativa." />
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Case 03 — Monitor de HTTP 400 na Custom Opt-in de WhatsApp" />
+  <meta property="og:description" content="Rotina a cada 15 minutos em 8 BUs no SFMC para detectar concentrações de HTTP 400 e agir antes da reclamação do cliente." />
+  <meta property="og:url" content="https://erick-ferreira-a.github.io/portfolio-crm-sfmc/cases/03-monitor-optin-whatsapp.html" />
+  <meta property="og:image" content="https://erick-ferreira-a.github.io/portfolio-crm-sfmc/assets/img/og-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="../assets/css/tokens.css" />
   <link rel="stylesheet" href="../assets/css/base.css" />
   <link rel="stylesheet" href="../assets/css/components.css" />
@@ -189,13 +197,25 @@
             </div>
           </div>
 
-          <div class="panel">
-            <h3 class="panel-title">Evidências quantitativas confirmadas</h3>
-            <ul>
-              <li><strong>Cobertura operacional:</strong> <strong>8 agendas conferidas ativas</strong> executando a cada <strong>15 minutos</strong>.</li>
-              <li><strong>Diagnóstico e recuperação:</strong> em janela diagnóstica de 30 minutos, observou-se <strong>67,5% de HTTP 400</strong> contra <strong>32,5% de HTTP 200</strong>. Após o ajuste de endpoint em uma jornada, a nova versão atingiu <strong>97,8% de HTTP 200</strong> no recorte de recuperação.</li>
-              <li><strong>Validação de homologação (dados simulados):</strong> o cenário normal gerou <strong>zero destinatários</strong> na fila; o cenário crítico simulado (<strong>18 HTTP 400 em 20 chamadas = 90%</strong>) disparou e entregou o alerta (também homologado no encaminhamento central). A medição de latência ponta a ponta em incidente real de produção ainda não foi registrada.</li>
-            </ul>
+          <div class="note-layout">
+            <div class="panel">
+              <h3 class="panel-title">Evidências quantitativas confirmadas</h3>
+              <ul>
+                <li><strong>Cobertura operacional:</strong> <strong>8 agendas conferidas ativas</strong> executando a cada <strong>15 minutos</strong>.</li>
+                <li><strong>Diagnóstico e recuperação:</strong> em janela diagnóstica de 30 minutos, observou-se <strong>67,5% de HTTP 400</strong> contra <strong>32,5% de HTTP 200</strong>. Após o ajuste de endpoint em uma jornada, a nova versão atingiu <strong>97,8% de HTTP 200</strong> no recorte de recuperação.</li>
+                <li><strong>Validação de homologação (dados simulados):</strong> o cenário normal gerou <strong>zero destinatários</strong> na fila; o cenário crítico simulado (<strong>18 HTTP 400 em 20 chamadas = 90%</strong>) disparou e entregou o alerta (também homologado no encaminhamento central). A medição de latência ponta a ponta em incidente real de produção ainda não foi registrada.</li>
+              </ul>
+            </div>
+
+            <aside class="analyst-note" aria-label="Nota de bastidor">
+              <span class="analyst-note-label">Nota de bastidor</span>
+              <p>
+                O que motivou essa arquitetura foi perceber que o HTTP 400 aparecia marcado como
+                <code>Complete</code> e <code>Warning</code> no histórico — olhando apenas o resumo
+                da jornada, parecia tudo normal. A regra de duas janelas saudáveis seguidas para
+                encerrar o incidente também foi decisiva para alertar sem gerar ruído.
+              </p>
+            </aside>
           </div>
         </section>
 

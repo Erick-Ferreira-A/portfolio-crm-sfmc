@@ -114,6 +114,21 @@
       });
     });
 
+    /* 5b. Botão Copiar E-mail */
+    document.querySelectorAll("[data-copy-email]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const email = btn.getAttribute("data-copy-email");
+        if (!email) return;
+        copyText(email).then(function () {
+          const prev = btn.textContent;
+          btn.textContent = "E-mail copiado";
+          setTimeout(function () {
+            btn.textContent = prev;
+          }, 1800);
+        });
+      });
+    });
+
     /* 6. Lightbox de evidências visuais */
     setupLightbox();
   });
