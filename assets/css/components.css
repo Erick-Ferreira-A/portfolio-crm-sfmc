@@ -1060,6 +1060,54 @@
   color: var(--primary);
 }
 
+.tech-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0 4px;
+  scroll-margin-top: calc(var(--header-h) + 18px);
+}
+
+.tech-divider::before,
+.tech-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border-strong);
+}
+
+.tech-divider-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-strong);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.case-jump-row {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.jump-tech-link {
+  font-size: 0.84rem;
+  font-weight: 650;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
 /* ---- Fluxogramas Responsivos (Desktop horizontal -> Mobile vertical) ---- */
 .flow-shell {
   background: var(--surface);

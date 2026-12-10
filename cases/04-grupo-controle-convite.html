@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Case 04 — Mensuração diária de grupo controle em 12 BUs | Erick Ferreira Aleixo</title>
-  <meta name="description" content="Apuração diária de grupo controle em 12 BUs no Salesforce Marketing Cloud com detecção de controles expostos, snapshots diários e PowerPoint executivo: 11,56% tratamento vs. 4,05% controle (+7,52 p.p. descritivo)." />
+  <meta name="description" content="Automação diária de mensuração de grupo controle em 12 BUs no Salesforce Marketing Cloud com auditoria de exposição, snapshots e apresentação executiva para ganho de horas e atuação assertiva." />
   <link rel="stylesheet" href="../assets/css/tokens.css" />
   <link rel="stylesheet" href="../assets/css/base.css" />
   <link rel="stylesheet" href="../assets/css/components.css" />
@@ -71,9 +71,8 @@
 
         <h1>Mensuração diária de grupo controle em 12 BUs com auditoria de exposição</h1>
         <p class="case-subtitle">
-          A apuração diária em 12 unidades substituiu a consolidação manual recorrente, detectou
-          controles expostos ao disparo e entregou visibilidade executiva contínua — modelo
-          aplicável tanto a jornadas automatizadas quanto a disparos pontuais.
+          Automação diária que eliminou a coleta manual BU por BU, auditou controles expostos ao
+          disparo e ampliou o tempo do time para estudar os dados e otimizar jornadas e campanhas.
         </p>
 
         <div class="meta-grid" aria-label="Ficha técnica do projeto">
@@ -95,44 +94,47 @@
           </div>
         </div>
 
-        <div class="chips" style="margin-top: 16px;" aria-label="Competências de CRM Pleno demonstradas">
-          <span class="chip">Desenho de mensuração</span>
-          <span class="chip">Auditoria de exposição</span>
-          <span class="chip">SQL multi-BU</span>
-          <span class="chip">Relatoria executiva</span>
-          <span class="chip">Leitura de vieses</span>
+        <div class="case-jump-row">
+          <div class="chips" aria-label="Competências utilizadas no case">
+            <span class="chip">Desenho de mensuração</span>
+            <span class="chip">Auditoria de exposição</span>
+            <span class="chip">SQL multi-BU</span>
+            <span class="chip">Relatoria executiva</span>
+            <span class="chip">Leitura de vieses</span>
+          </div>
+          <a class="jump-tech-link" href="#detalhes-tecnicos">Ir para detalhes técnicos ↓</a>
         </div>
       </div>
     </section>
 
-    <!-- Topo: Problema, Solução e Principal Resultado Confirmado -->
+    <!-- Topo: Problema, Solução e Resultado -->
     <section class="section" aria-label="Resumo executivo do case">
       <div class="container">
         <div class="exec-grid">
           <article class="exec-card exec-card--problem">
             <span class="exec-card-label">01 · Problema</span>
-            <h2 class="exec-headline">Apuração manual inviável e risco de controle contaminado</h2>
+            <h2 class="exec-headline">Apuração manual BU por BU inviável e risco de controle contaminado</h2>
             <ul class="exec-bullets">
-              <li>Consolidar adesões entre disparo e controle em várias unidades consumia horas operacionais recorrentes.</li>
-              <li>Era preciso auditar se contatos do grupo controle haviam recebido o próprio convite da jornada.</li>
+              <li>Entrar em cada unidade para consolidar adesões entre disparo e grupo controle consumia muitas horas operacionais recorrentes.</li>
+              <li>Era necessário auditar se contatos marcados como controle haviam recebido o próprio disparo da jornada.</li>
             </ul>
           </article>
 
           <article class="exec-card exec-card--solution">
             <span class="exec-card-label">02 · Solução</span>
-            <h2 class="exec-headline">Rotina diária em 12 BUs + auditoria de exposição + PowerPoint</h2>
+            <h2 class="exec-headline">Automação diária do comparativo Disparo vs. Grupo Controle em 12 BUs</h2>
             <ul class="exec-bullets">
-              <li>9 queries por BU às 18h BRT isolam controles expostos dos braços limpos e gravam snapshots diários.</li>
-              <li>Consolidação em apresentação executiva (19 slides e 13 gráficos editáveis) com método transparente.</li>
+              <li>9 queries por BU automatizam o cálculo diário, excluem controles expostos e gravam snapshots por unidade.</li>
+              <li>Consolidação em apresentação executiva de 19 slides e 13 gráficos editáveis — estrutura válida para <strong>jornadas e disparos pontuais</strong>.</li>
             </ul>
           </article>
 
           <article class="exec-card exec-card--result">
-            <span class="exec-card-label">03 · Resultado confirmado</span>
-            <span class="exec-highlight num">11,56% tratamento vs. 4,05% controle (+7,52 p.p.)</span>
+            <span class="exec-card-label">03 · Resultado</span>
+            <span class="exec-highlight">Ganho expressivo de horas operacionais e atuação mais assertiva</span>
             <ul class="exec-bullets">
-              <li>Auditoria detectou e excluiu <strong>87,2%</strong> do controle histórico exposto ao convite nas 12 BUs.</li>
-              <li>Diferença <strong>descritiva</strong> (razão 2,86× no corte do PPTX); a contaminação restringe atribuição causal.</li>
+              <li>Eliminou a coleta manual BU por BU — reduzindo o tempo gasto colhendo dados (apenas atualizando o PPT) e <strong>ampliando o tempo de análise estratégica</strong>.</li>
+              <li>Permite agir rápido quando o controle converte acima do disparo em alguma unidade <em>(corte executivo: 11,56% vs. 4,05%, +7,52 p.p. descritivo)</em>.</li>
             </ul>
           </article>
         </div>
@@ -141,10 +143,171 @@
 
     <div class="case-body">
       <div class="container case-stack">
-        <!-- Diagnóstico e Decisões -->
-        <section class="case-section" aria-labelledby="sec-decisoes">
+        <!-- 01. Resultados e Ganhos (PUXADO PARA O TOPO) -->
+        <section class="case-section" aria-labelledby="sec-resultados">
           <div class="case-section-head">
             <span class="case-section-num">01</span>
+            <h2 id="sec-resultados">Resultados e ganhos da entrega</h2>
+          </div>
+
+          <div class="gains-box">
+            <div class="gains-header">
+              <h3 class="gains-title">Ganhos para a operação e o negócio</h3>
+              <span class="badge badge--positive">Ganho em horas e autonomia analítica</span>
+            </div>
+            <div class="gains-grid">
+              <div class="gain-item">
+                <h4>Ganho de horas e mais tempo para estudar os dados</h4>
+                <p>
+                  Em vez de gastar horas entrando BU por BU para coletar resultados, a apuração
+                  roda automaticamente todos os dias — sobrando tempo para atualizar o PPT e
+                  aprofundar a leitura dos números.
+                </p>
+              </div>
+              <div class="gain-item">
+                <h4>Atuação rápida e assertiva sobre a performance</h4>
+                <p>
+                  Se o grupo controle converte igual ou mais que o grupo de disparo em determinada
+                  unidade, o time identifica cedo e ajusta oferta, segmentação ou fluxo da jornada.
+                </p>
+              </div>
+              <div class="gain-item">
+                <h4>Auditoria real de exposição do controle</h4>
+                <p>
+                  Detecta automaticamente contatos do grupo controle que acabaram impactados pelo
+                  disparo, evitando decisões baseadas em leituras distorcidas e orientando correções no desenho.
+                </p>
+              </div>
+              <div class="gain-item">
+                <h4>Modelo reaproveitável para jornadas e disparos pontuais</h4>
+                <p>
+                  A arquitetura padronizada em SQL e snapshots diários permite estender a mesma
+                  governança de mensuração tanto para réguas automatizadas quanto para campanhas pontuais.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Indicador confirmado</th>
+                  <th scope="col" class="is-num">Corte do PowerPoint (12 BUs)</th>
+                  <th scope="col" class="is-num">Leitura diária posterior no SFMC (12 BUs)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Controle histórico exposto e excluído</td>
+                  <td class="is-num"><strong>87,2%</strong></td>
+                  <td class="is-num">85,43%</td>
+                </tr>
+                <tr>
+                  <td>Adesão no controle limpo</td>
+                  <td class="is-num"><strong>4,05%</strong></td>
+                  <td class="is-num">4,98%</td>
+                </tr>
+                <tr>
+                  <td>Adesão no tratamento limpo</td>
+                  <td class="is-num"><strong>11,56%</strong></td>
+                  <td class="is-num">10,89%</td>
+                </tr>
+                <tr>
+                  <td>Diferença descritiva observada</td>
+                  <td class="is-num"><strong>+7,52 p.p.</strong> (razão 2,86×)</td>
+                  <td class="is-num">+5,91 p.p.</td>
+                </tr>
+                <tr>
+                  <td>Cobertura operacional verificada</td>
+                  <td class="is-num">12 BUs · 19 slides · 13 gráficos · 16 snapshots/BU</td>
+                  <td class="is-num">12 automações ativas × 9 queries/BU</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="footer-note">
+            Nota de leitura: como 87,2% do controle histórico recebeu o convite e a adesão é medida
+            em visão acumulada, a diferença de +7,52 p.p. representa uma comparação descritiva (não
+            atribuição causal isolada) — transparência mantida no próprio material executivo.
+          </p>
+        </section>
+
+        <!-- 02. Evidência Visual -->
+        <section class="case-section" aria-labelledby="sec-evidencia">
+          <div class="case-section-head">
+            <span class="case-section-num">02</span>
+            <h2 id="sec-evidencia">Evidência visual sanitizada (corte do PowerPoint)</h2>
+          </div>
+
+          <figure class="evidence-card" style="margin: 0;">
+            <div class="evidence-bar">
+              <div class="evidence-meta">
+                <span>Gráfico consolidado de conversão por grupo (12 BUs)</span>
+                <span class="badge badge--warning">Corte descritivo · Controles expostos excluídos</span>
+              </div>
+              <button
+                type="button"
+                class="btn btn--secondary btn--sm"
+                data-lightbox-src="../assets/img/convite-grafico.png"
+                data-lightbox-alt="Gráfico original recortado do PowerPoint com comparação de 4,05% e 11,56%"
+                data-lightbox-title="Case 04 — Conversão por grupo (corte do PowerPoint)"
+                data-lightbox-caption="Comparação descritiva das taxas de adesão no corte consolidado das 12 BUs após excluir controles com envio do convite (87,2%)."
+              >
+                Ampliar evidência
+              </button>
+            </div>
+
+            <div class="evidence-stage">
+              <div class="evidence-split">
+                <button
+                  type="button"
+                  class="evidence-trigger"
+                  data-lightbox-src="../assets/img/convite-grafico.png"
+                  data-lightbox-alt="Gráfico original recortado do PowerPoint com comparação de 4,05% e 11,56%"
+                  data-lightbox-title="Case 04 — Conversão por grupo (corte do PowerPoint)"
+                  data-lightbox-caption="Comparação descritiva das taxas de adesão no corte consolidado das 12 BUs após excluir controles com envio do convite (87,2%)."
+                  aria-label="Abrir gráfico de conversão por grupo em visualização ampliada"
+                >
+                  <img
+                    class="evidence-img evidence-img--compact"
+                    src="../assets/img/convite-grafico.png"
+                    alt="Gráfico original recortado do PowerPoint com comparação de 4,05% e 11,56%"
+                    width="412"
+                    height="264"
+                  />
+                </button>
+
+                <div class="evidence-aside">
+                  <h4>Leitura executiva do recorte consolidado</h4>
+                  <ul>
+                    <li><strong>Tratamento limpo:</strong> <span class="num">11,56%</span> de adesão.</li>
+                    <li><strong>Controle limpo:</strong> <span class="num">4,05%</span> de adesão.</li>
+                    <li><strong>Diferença observada:</strong> <span class="num">+7,52 p.p.</span> (razão descritiva <span class="num">2,86×</span> sobre valores não arredondados).</li>
+                    <li><strong>Contaminação auditada:</strong> <span class="num">87,2%</span> do controle histórico recebeu o convite e foi excluído dos braços limpos.</li>
+                    <li><strong>Variação entre BUs:</strong> amplitude de <span class="num">−8,48</span> a <span class="num">+18,23 p.p.</span> (11 diferenças positivas e 1 negativa).</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <figcaption class="evidence-caption">
+              <strong>Legenda:</strong> Comparação descritiva das taxas de adesão no corte consolidado
+              do PowerPoint (12 BUs) após excluir controles com envio do convite.
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- Divisor para Aprofundamento Técnico -->
+        <div class="tech-divider" id="detalhes-tecnicos">
+          <span class="tech-divider-pill">Aprofundamento técnico · Arquitetura, regras e SQL</span>
+        </div>
+
+        <!-- 03. Diagnóstico e Decisões -->
+        <section class="case-section" aria-labelledby="sec-decisoes">
+          <div class="case-section-head">
+            <span class="case-section-num">03</span>
             <h2 id="sec-decisoes">Diagnóstico, detecção de controles expostos e regras</h2>
           </div>
 
@@ -162,10 +325,10 @@
           </ul>
         </section>
 
-        <!-- Fluxo Ponta a Ponta + DEs -->
+        <!-- 04. Fluxo Ponta a Ponta + DEs -->
         <section class="case-section" aria-labelledby="sec-fluxo">
           <div class="case-section-head">
-            <span class="case-section-num">02</span>
+            <span class="case-section-num">04</span>
             <h2 id="sec-fluxo">Fluxo diário (9 queries por BU) e camada executiva</h2>
           </div>
 
@@ -280,10 +443,10 @@
           </div>
         </section>
 
-        <!-- Governança e QA -->
+        <!-- 05. Governança e QA -->
         <section class="case-section" aria-labelledby="sec-qa">
           <div class="case-section-head">
-            <span class="case-section-num">03</span>
+            <span class="case-section-num">05</span>
             <h2 id="sec-qa">Verificações, reconciliação e performance SQL</h2>
           </div>
 
@@ -292,14 +455,14 @@
             <li><strong>Idempotência do snapshot:</strong> a reexecução no mesmo dia preserva uma única linha por data no histórico de snapshot por unidade.</li>
             <li><strong>Otimização após timeouts iniciais:</strong> a recuperação de tracking foi reescrita com junções sobre referências deduplicadas, estabilizando a rotina diária nas 12 BUs.</li>
             <li><strong>Granularidade do consolidado:</strong> a unidade é o grão de apuração; o consolidado divide a soma das adesões pela soma dos denominadores locais e pode contar a mesma pessoa em BUs diferentes.</li>
-            <li><strong>Transparência no PowerPoint:</strong> o deck explicita a proporção de controles expostos, as bases pequenas em unidades específicas e a natureza estritamente descritiva da comparação.</li>
+            <li><strong>Transparência no PowerPoint:</strong> o deck explicita a proporção de controles expostos, as bases pequenas em unidades específicas e a natureza descritiva da comparação.</li>
           </ul>
         </section>
 
-        <!-- SQL Sanitizado -->
+        <!-- 06. SQL Sanitizado -->
         <section class="case-section" aria-labelledby="sec-sql">
           <div class="case-section-head">
-            <span class="case-section-num">04</span>
+            <span class="case-section-num">06</span>
             <h2 id="sec-sql">Trecho SQL sanitizado (comparativo entre braços limpos)</h2>
           </div>
 
@@ -328,169 +491,12 @@ FROM DE_Convite_Resumo</code></pre>
           </div>
         </section>
 
-        <!-- Evidência Visual (layout compacto 2 colunas para manter nitidez dos 412x264px) -->
-        <section class="case-section" aria-labelledby="sec-evidencia">
-          <div class="case-section-head">
-            <span class="case-section-num">05</span>
-            <h2 id="sec-evidencia">Evidência visual sanitizada (corte do PowerPoint)</h2>
-          </div>
-
-          <figure class="evidence-card" style="margin: 0;">
-            <div class="evidence-bar">
-              <div class="evidence-meta">
-                <span>Gráfico consolidado de conversão por grupo (12 BUs)</span>
-                <span class="badge badge--warning">Corte descritivo · Controles expostos excluídos</span>
-              </div>
-              <button
-                type="button"
-                class="btn btn--secondary btn--sm"
-                data-lightbox-src="../assets/img/convite-grafico.png"
-                data-lightbox-alt="Gráfico original recortado do PowerPoint com comparação de 4,05% e 11,56%"
-                data-lightbox-title="Case 04 — Conversão por grupo (corte do PowerPoint)"
-                data-lightbox-caption="Comparação descritiva das taxas de adesão no corte consolidado das 12 BUs após excluir controles com envio do convite (87,2%)."
-              >
-                Ampliar evidência
-              </button>
-            </div>
-
-            <div class="evidence-stage">
-              <div class="evidence-split">
-                <button
-                  type="button"
-                  class="evidence-trigger"
-                  data-lightbox-src="../assets/img/convite-grafico.png"
-                  data-lightbox-alt="Gráfico original recortado do PowerPoint com comparação de 4,05% e 11,56%"
-                  data-lightbox-title="Case 04 — Conversão por grupo (corte do PowerPoint)"
-                  data-lightbox-caption="Comparação descritiva das taxas de adesão no corte consolidado das 12 BUs após excluir controles com envio do convite (87,2%)."
-                  aria-label="Abrir gráfico de conversão por grupo em visualização ampliada"
-                >
-                  <img
-                    class="evidence-img evidence-img--compact"
-                    src="../assets/img/convite-grafico.png"
-                    alt="Gráfico original recortado do PowerPoint com comparação de 4,05% e 11,56%"
-                    width="412"
-                    height="264"
-                  />
-                </button>
-
-                <div class="evidence-aside">
-                  <h4>Leitura metodológica do corte executivo</h4>
-                  <ul>
-                    <li><strong>Tratamento limpo:</strong> <span class="num">11,56%</span> de adesão.</li>
-                    <li><strong>Controle limpo:</strong> <span class="num">4,05%</span> de adesão.</li>
-                    <li><strong>Diferença observada:</strong> <span class="num">+7,52 p.p.</span> (razão descritiva <span class="num">2,86×</span> sobre valores não arredondados).</li>
-                    <li><strong>Contaminação auditada:</strong> <span class="num">87,2%</span> do controle histórico recebeu o convite e foi excluído dos braços limpos.</li>
-                    <li><strong>Heterogeneidade local:</strong> amplitude de <span class="num">−8,48</span> a <span class="num">+18,23 p.p.</span> entre unidades (11 positivas e 1 negativa).</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <figcaption class="evidence-caption">
-              <strong>Legenda:</strong> Comparação descritiva das taxas de adesão no corte consolidado
-              do PowerPoint (12 BUs) após excluir controles com envio do convite. A apresentação
-              retrata uma carga extraída antes do fechamento diário.
-            </figcaption>
-          </figure>
-        </section>
-
-        <!-- Resultados e Ganhos -->
-        <section class="case-section" aria-labelledby="sec-resultados">
-          <div class="case-section-head">
-            <span class="case-section-num">06</span>
-            <h2 id="sec-resultados">Resultados e ganhos da entrega</h2>
-          </div>
-
-          <div class="table-scroll">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th scope="col">Indicador confirmado</th>
-                  <th scope="col" class="is-num">Corte do PowerPoint (12 BUs)</th>
-                  <th scope="col" class="is-num">Leitura diária posterior no SFMC (12 BUs)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Controle histórico exposto e excluído</td>
-                  <td class="is-num"><strong>87,2%</strong></td>
-                  <td class="is-num">85,43%</td>
-                </tr>
-                <tr>
-                  <td>Adesão no controle limpo</td>
-                  <td class="is-num"><strong>4,05%</strong></td>
-                  <td class="is-num">4,98%</td>
-                </tr>
-                <tr>
-                  <td>Adesão no tratamento limpo</td>
-                  <td class="is-num"><strong>11,56%</strong></td>
-                  <td class="is-num">10,89%</td>
-                </tr>
-                <tr>
-                  <td>Diferença descritiva observada</td>
-                  <td class="is-num"><strong>+7,52 p.p.</strong> (razão 2,86×)</td>
-                  <td class="is-num">+5,91 p.p.</td>
-                </tr>
-                <tr>
-                  <td>Cobertura operacional verificada</td>
-                  <td class="is-num">12 BUs · 19 slides · 13 gráficos · 16 snapshots/BU</td>
-                  <td class="is-num">12 automações ativas × 9 queries/BU</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <p class="footer-note">
-            Nota de leitura: como 87,2% do controle histórico recebeu o convite e a adesão é medida
-            em visão acumulada, a diferença de +7,52 p.p. representa uma comparação descritiva (não
-            atribuição causal isolada) — informação exposta de forma transparente no próprio material
-            executivo.
-          </p>
-
-          <div class="gains-box">
-            <div class="gains-header">
-              <h3 class="gains-title">Ganhos para a operação e o negócio</h3>
-              <span class="badge badge--positive">Autonomia e otimização contínua</span>
-            </div>
-            <div class="gains-grid">
-              <div class="gain-item">
-                <h4>Visibilidade diária da performance por unidade</h4>
-                <p>
-                  Substitui extrações manuais recorrentes por uma fotografia diária auditável em 12
-                  BUs, consolidada em apresentação executiva pronta para alinhamento de negócio.
-                </p>
-              </div>
-              <div class="gain-item">
-                <h4>Autonomia para atuar e melhorar jornadas rapidamente</h4>
-                <p>
-                  Quando o grupo controle converte próximo ou acima do grupo impactado em alguma
-                  unidade, o time identifica o sinal cedo e atua rapidamente em oferta, segmentação ou régua.
-                </p>
-              </div>
-              <div class="gain-item">
-                <h4>Auditoria real de exposição do controle</h4>
-                <p>
-                  Detecta automaticamente contatos do grupo controle que acabaram impactados pelo
-                  disparo, evitando decisões baseadas em leituras distorcidas e orientando correções no fluxo.
-                </p>
-              </div>
-              <div class="gain-item">
-                <h4>Modelo reaproveitável para jornadas e disparos pontuais</h4>
-                <p>
-                  A arquitetura padronizada em SQL e snapshots diários permite estender a mesma
-                  governança de mensuração tanto para réguas automatizadas quanto para campanhas pontuais.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
         <nav class="case-pager" aria-label="Navegação entre cases">
           <a class="pager-link" href="03-monitor-optin-whatsapp.html">
             <span class="pager-dir">← Case anterior</span>
             <span class="pager-name">03 · Monitor HTTP 400 WhatsApp</span>
           </a>
-          <a class="btn btn--secondary btn--sm" href="../index.html#matriz">Ver matriz</a>
+          <a class="btn btn--secondary btn--sm" href="../index.html#matriz">Ver competências</a>
           <a class="pager-link pager-link--next" href="../index.html">
             <span class="pager-dir">Concluir leitura →</span>
             <span class="pager-name">Voltar à página inicial</span>

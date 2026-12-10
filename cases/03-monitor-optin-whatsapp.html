@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Case 03 — Monitor de HTTP 400 na Custom Opt-in de WhatsApp | Erick Ferreira Aleixo</title>
-  <meta name="description" content="Automação a cada 15 minutos em oito BUs sobre o Journey History REST para detectar concentrações de HTTP 400 na Custom Opt-in de WhatsApp com abertura de incidente e supressão de alertas repetidos." />
+  <meta name="description" content="Monitoramento a cada 15 minutos em oito BUs sobre o Journey History REST para detectar erros HTTP 400 na Custom Opt-in de WhatsApp, possibilitando atuação imediata e postura proativa." />
   <link rel="stylesheet" href="../assets/css/tokens.css" />
   <link rel="stylesheet" href="../assets/css/base.css" />
   <link rel="stylesheet" href="../assets/css/components.css" />
@@ -71,8 +71,9 @@
 
         <h1>Monitoramento de HTTP 400 na Custom Opt-in de WhatsApp</h1>
         <p class="case-subtitle">
-          Uma rotina executada a cada 15 minutos em oito BUs passou a buscar concentrações de HTTP
-          400 no Journey History REST, abrindo incidentes acionáveis com supressão de alertas repetidos.
+          Rotina executada a cada 15 minutos em oito BUs para detectar concentrações de HTTP 400 na
+          Custom Opt-in de WhatsApp, abrindo alertas acionáveis e eliminando a dependência de
+          reclamações para descobrir falhas.
         </p>
 
         <div class="meta-grid" aria-label="Ficha técnica do projeto">
@@ -94,18 +95,21 @@
           </div>
         </div>
 
-        <div class="chips" style="margin-top: 16px;" aria-label="Competências de CRM Pleno demonstradas">
-          <span class="chip">Observabilidade</span>
-          <span class="chip">Diagnóstico REST</span>
-          <span class="chip">Governança de opt-in</span>
-          <span class="chip">Automação de incidentes</span>
-          <span class="chip">QA operacional</span>
-          <span class="chip">Multicanalidade</span>
+        <div class="case-jump-row">
+          <div class="chips" aria-label="Competências utilizadas no case">
+            <span class="chip">Observabilidade</span>
+            <span class="chip">Diagnóstico REST</span>
+            <span class="chip">Governança de opt-in</span>
+            <span class="chip">Automação de incidentes</span>
+            <span class="chip">QA operacional</span>
+            <span class="chip">Multicanalidade</span>
+          </div>
+          <a class="jump-tech-link" href="#detalhes-tecnicos">Ir para detalhes técnicos ↓</a>
         </div>
       </div>
     </section>
 
-    <!-- Topo: Problema, Solução e Principal Resultado Confirmado -->
+    <!-- Topo: Problema, Solução e Resultado -->
     <section class="section" aria-label="Resumo executivo do case">
       <div class="container">
         <div class="exec-grid">
@@ -114,25 +118,25 @@
             <h2 class="exec-headline">Falhas silenciosas de WhatsApp só descobertas via reclamação</h2>
             <ul class="exec-bullets">
               <li>A Custom Opt-in retornava <strong>HTTP 400</strong>, mas o SFMC marcava a etapa como <code>Complete / Warning / Continue</code>.</li>
-              <li>Acompanhar apenas a conclusão da jornada deixava a quebra invisível para o time.</li>
+              <li>Acompanhar apenas a conclusão da jornada deixava a quebra invisível até o cliente avisar que os disparos não estavam chegando.</li>
             </ul>
           </article>
 
           <article class="exec-card exec-card--solution">
             <span class="exec-card-label">02 · Solução</span>
-            <h2 class="exec-headline">Monitor a cada 15 min em 8 BUs com supressão de ruído</h2>
+            <h2 class="exec-headline">Monitor a cada 15 min em 8 BUs com alerta acionável e sem ruído</h2>
             <ul class="exec-bullets">
-              <li>Script Activity lê o Journey History REST e SQL abre incidente com <strong>≥ 20 chamadas e ≥ 90% de HTTP 400</strong>.</li>
-              <li>Suprime alertas repetidos enquanto aberto e só encerra após 2 janelas consecutivas saudáveis.</li>
+              <li>Script Activity lê o Journey History REST e SQL abre incidente apenas em concentração real (<strong>≥ 20 chamadas e ≥ 90% de HTTP 400</strong>).</li>
+              <li>Suprime alertas repetidos enquanto o incidente segue aberto e só encerra após 2 janelas consecutivas saudáveis.</li>
             </ul>
           </article>
 
           <article class="exec-card exec-card--result">
-            <span class="exec-card-label">03 · Resultado confirmado</span>
-            <span class="exec-highlight num">8 agendas ativas (15 min) + alerta validado em homologação</span>
+            <span class="exec-card-label">03 · Resultado</span>
+            <span class="exec-highlight">Notificação rápida do erro, atuação imediata e impacto muito menor</span>
             <ul class="exec-bullets">
-              <li>Correção do endpoint no diagnóstico elevou o retorno para <strong>97,8% de HTTP 200</strong> (ante 67,5% de erro 400).</li>
-              <li>Cenário simulado (18/20 = 90%) disparou e-mail limpo; <strong>latência real em produção segue pendente</strong>.</li>
+              <li>Ao receber a notificação interna, o time age imediatamente e aciona a infraestrutura antes que o problema escale nos disparos.</li>
+              <li><strong>8 agendas ativas (15 min)</strong> com fluxo validado em homologação <em>(dados simulados)</em> e recuperação de <strong>97,8% HTTP 200</strong> após ajuste no diagnóstico.</li>
             </ul>
           </article>
         </div>
@@ -141,10 +145,122 @@
 
     <div class="case-body">
       <div class="container case-stack">
-        <!-- Diagnóstico e Decisões -->
-        <section class="case-section" aria-labelledby="sec-decisoes">
+        <!-- 01. Resultados e Ganhos (PUXADO PARA O TOPO) -->
+        <section class="case-section" aria-labelledby="sec-resultados">
           <div class="case-section-head">
             <span class="case-section-num">01</span>
+            <h2 id="sec-resultados">Resultados e ganhos da entrega</h2>
+          </div>
+
+          <div class="gains-box">
+            <div class="gains-header">
+              <h3 class="gains-title">Ganhos para a operação e o negócio</h3>
+              <span class="badge badge--positive">Atuação proativa e consultiva</span>
+            </div>
+            <div class="gains-grid">
+              <div class="gain-item">
+                <h4>Mais confiança na operação de WhatsApp</h4>
+                <p>
+                  Elimina o ponto cego de falhas HTTP 400 mascaradas como <code>Warning</code> no
+                  histórico das jornadas, dando segurança contínua sobre a saúde da integração.
+                </p>
+              </div>
+              <div class="gain-item">
+                <h4>Postura proativa junto ao cliente</h4>
+                <p>
+                  O time deixa de depender do cliente acionar a consultoria reclamando que os
+                  disparos não chegaram — o alerta sinaliza a anomalia internamente antes.
+                </p>
+              </div>
+              <div class="gain-item">
+                <h4>Acionamento rápido de infraestrutura</h4>
+                <p>
+                  Com unidade, jornada, versão, janela e taxa de erro já consolidados no e-mail, o
+                  time age direto no problema e aciona a Infraestrutura ou responsáveis sem perder tempo.
+                </p>
+              </div>
+              <div class="gain-item">
+                <h4>Alertas limpos sem ruído operacional</h4>
+                <p>
+                  A supressão de avisos repetidos enquanto o incidente segue aberto evita fadiga de
+                  notificações e reabilita o alerta apenas após duas janelas saudáveis consecutivas.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 class="panel-title">Evidências quantitativas confirmadas</h3>
+            <ul>
+              <li><strong>Cobertura operacional:</strong> <strong>8 agendas conferidas ativas</strong> executando a cada <strong>15 minutos</strong>.</li>
+              <li><strong>Diagnóstico e recuperação:</strong> em janela diagnóstica de 30 minutos, observou-se <strong>67,5% de HTTP 400</strong> contra <strong>32,5% de HTTP 200</strong>. Após o ajuste de endpoint em uma jornada, a nova versão atingiu <strong>97,8% de HTTP 200</strong> no recorte de recuperação.</li>
+              <li><strong>Validação de homologação (dados simulados):</strong> o cenário normal gerou <strong>zero destinatários</strong> na fila; o cenário crítico simulado (<strong>18 HTTP 400 em 20 chamadas = 90%</strong>) disparou e entregou o alerta (também homologado no encaminhamento central). A medição de latência ponta a ponta em incidente real de produção ainda não foi registrada.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 02. Evidência Visual -->
+        <section class="case-section" aria-labelledby="sec-evidencia">
+          <div class="case-section-head">
+            <span class="case-section-num">02</span>
+            <h2 id="sec-evidencia">Evidência visual sanitizada (homologação com dados simulados)</h2>
+          </div>
+
+          <figure class="evidence-card" style="margin: 0;">
+            <div class="evidence-bar">
+              <div class="evidence-meta">
+                <span>Alerta de opt-in WhatsApp disparado em teste</span>
+                <span class="badge badge--warning">Homologação · Dados simulados</span>
+              </div>
+              <button
+                type="button"
+                class="btn btn--secondary btn--sm"
+                data-lightbox-src="../assets/img/opt-in-alerta.png"
+                data-lightbox-alt="E-mail de homologação de HTTP 400 com identificadores e horário de teste removidos"
+                data-lightbox-title="Case 03 — Alerta de homologação (dados simulados)"
+                data-lightbox-caption="Alerta real de homologação com dados simulados, disparado com 90% de HTTP 400 (18 de 20 chamadas)."
+              >
+                Ampliar evidência
+              </button>
+            </div>
+
+            <div class="evidence-stage">
+              <button
+                type="button"
+                class="evidence-trigger"
+                data-lightbox-src="../assets/img/opt-in-alerta.png"
+                data-lightbox-alt="E-mail de homologação de HTTP 400 com identificadores e horário de teste removidos"
+                data-lightbox-title="Case 03 — Alerta de homologação (dados simulados)"
+                data-lightbox-caption="Alerta real de homologação com dados simulados, disparado com 90% de HTTP 400 (18 de 20 chamadas)."
+                aria-label="Abrir e-mail de homologação do alerta HTTP 400 em visualização ampliada"
+              >
+                <img
+                  class="evidence-img evidence-img--wide"
+                  src="../assets/img/opt-in-alerta.png"
+                  alt="E-mail de homologação de HTTP 400 com identificadores e horário de teste removidos"
+                  width="800"
+                  height="440"
+                />
+              </button>
+            </div>
+
+            <figcaption class="evidence-caption">
+              <strong>Legenda:</strong> Alerta real de <strong>homologação com dados simulados</strong>,
+              disparado ao atingir o limiar de 90% de HTTP 400 (18 de 20 chamadas), já incluindo o
+              bloco de orientação técnica (“O que verificar”).
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- Divisor para Aprofundamento Técnico -->
+        <div class="tech-divider" id="detalhes-tecnicos">
+          <span class="tech-divider-pill">Aprofundamento técnico · Arquitetura, regras e SQL</span>
+        </div>
+
+        <!-- 03. Diagnóstico e Regras -->
+        <section class="case-section" aria-labelledby="sec-decisoes">
+          <div class="case-section-head">
+            <span class="case-section-num">03</span>
             <h2 id="sec-decisoes">Diagnóstico e regras de abertura e supressão</h2>
           </div>
 
@@ -153,8 +269,7 @@
             enquanto a atividade nativa de WhatsApp executa o canal. Na investigação de uma jornada
             transacional, versões que apontavam diretamente para uma função externa apresentaram
             rejeições; a publicação de uma versão com o endereço de referência da integração
-            restabeleceu respostas 200 e a operação confirmou a retomada do recebimento (a validação
-            interna que levou a função antiga a devolver 400 segue aberta).
+            restabeleceu respostas 200 e a operação confirmou a retomada do recebimento.
           </p>
 
           <div class="two-col">
@@ -178,10 +293,10 @@
           </div>
         </section>
 
-        <!-- Fluxo Ponta a Ponta + DEs -->
+        <!-- 04. Fluxo Ponta a Ponta + DEs -->
         <section class="case-section" aria-labelledby="sec-fluxo">
           <div class="case-section-head">
-            <span class="case-section-num">02</span>
+            <span class="case-section-num">04</span>
             <h2 id="sec-fluxo">Arquitetura ponta a ponta e Data Extensions</h2>
           </div>
 
@@ -190,9 +305,9 @@
             as atividades opt-in, consulta o Journey History e grava métricas agregadas. Quatro
             queries calculam métricas, avaliam/persistem incidentes e preparam a fila de destinatários.
             A <code>Verification</code> encerra o ciclo quando a fila está vazia; havendo pendência,
-            o e-mail operacional é enviado com dados da unidade, jornada, versão, janela, volume,
-            respostas HTTP e taxa de erro, seguido por uma quinta query que registra a passagem pela
-            etapa de envio. Uma das unidades possui encaminhamento dedicado via BU central.
+            o e-mail operacional é enviado com contexto completo de diagnóstico, seguido por uma
+            quinta query que registra a passagem pela etapa de envio. Uma das unidades possui
+            encaminhamento dedicado via BU central.
           </p>
 
           <div class="flow-shell" role="region" aria-label="Diagrama de fluxo do monitor de HTTP 400">
@@ -287,10 +402,10 @@
           </div>
         </section>
 
-        <!-- Governança e QA -->
+        <!-- 05. Governança e QA -->
         <section class="case-section" aria-labelledby="sec-qa">
           <div class="case-section-head">
-            <span class="case-section-num">03</span>
+            <span class="case-section-num">05</span>
             <h2 id="sec-qa">Verificações, segurança e governança</h2>
           </div>
 
@@ -303,10 +418,10 @@
           </ul>
         </section>
 
-        <!-- SQL Sanitizado -->
+        <!-- 06. SQL Sanitizado -->
         <section class="case-section" aria-labelledby="sec-sql">
           <div class="case-section-head">
-            <span class="case-section-num">04</span>
+            <span class="case-section-num">06</span>
             <h2 id="sec-sql">Trecho SQL sanitizado (limiar e janelas consecutivas saudáveis)</h2>
           </div>
 
@@ -351,119 +466,12 @@ WHERE (m.IdLote = l.IdLote AND (i.IdLote IS NULL OR i.IdLote &lt;&gt; l.IdLote))
           </div>
         </section>
 
-        <!-- Evidência Visual -->
-        <section class="case-section" aria-labelledby="sec-evidencia">
-          <div class="case-section-head">
-            <span class="case-section-num">05</span>
-            <h2 id="sec-evidencia">Evidência visual sanitizada (homologação com dados simulados)</h2>
-          </div>
-
-          <figure class="evidence-card" style="margin: 0;">
-            <div class="evidence-bar">
-              <div class="evidence-meta">
-                <span>Alerta de opt-in WhatsApp disparado em teste</span>
-                <span class="badge badge--warning">Homologação · Dados simulados</span>
-              </div>
-              <button
-                type="button"
-                class="btn btn--secondary btn--sm"
-                data-lightbox-src="../assets/img/opt-in-alerta.png"
-                data-lightbox-alt="E-mail de homologação de HTTP 400 com identificadores e horário de teste removidos"
-                data-lightbox-title="Case 03 — Alerta de homologação (dados simulados)"
-                data-lightbox-caption="Alerta real de homologação com dados simulados, disparado com 90% de HTTP 400 (18 de 20 chamadas)."
-              >
-                Ampliar evidência
-              </button>
-            </div>
-
-            <div class="evidence-stage">
-              <button
-                type="button"
-                class="evidence-trigger"
-                data-lightbox-src="../assets/img/opt-in-alerta.png"
-                data-lightbox-alt="E-mail de homologação de HTTP 400 com identificadores e horário de teste removidos"
-                data-lightbox-title="Case 03 — Alerta de homologação (dados simulados)"
-                data-lightbox-caption="Alerta real de homologação com dados simulados, disparado com 90% de HTTP 400 (18 de 20 chamadas)."
-                aria-label="Abrir e-mail de homologação do alerta HTTP 400 em visualização ampliada"
-              >
-                <img
-                  class="evidence-img evidence-img--wide"
-                  src="../assets/img/opt-in-alerta.png"
-                  alt="E-mail de homologação de HTTP 400 com identificadores e horário de teste removidos"
-                  width="800"
-                  height="440"
-                />
-              </button>
-            </div>
-
-            <figcaption class="evidence-caption">
-              <strong>Legenda:</strong> Alerta real de <strong>homologação com dados simulados</strong>,
-              disparado ao atingir o limiar de 90% de HTTP 400 (18 de 20 chamadas), já incluindo o
-              bloco de orientação técnica (“O que verificar”).
-            </figcaption>
-          </figure>
-        </section>
-
-        <!-- Resultados e Ganhos -->
-        <section class="case-section" aria-labelledby="sec-resultados">
-          <div class="case-section-head">
-            <span class="case-section-num">06</span>
-            <h2 id="sec-resultados">Resultados e ganhos da entrega</h2>
-          </div>
-
-          <div class="panel">
-            <h3 class="panel-title">Evidências quantitativas confirmadas</h3>
-            <ul>
-              <li><strong>Cobertura operacional:</strong> <strong>8 agendas conferidas ativas</strong> executando a cada <strong>15 minutos</strong>.</li>
-              <li><strong>Diagnóstico e recuperação:</strong> em janela diagnóstica de 30 minutos, observou-se <strong>67,5% de HTTP 400</strong> contra <strong>32,5% de HTTP 200</strong>. Após o ajuste de endpoint em uma jornada, a nova versão atingiu <strong>97,8% de HTTP 200</strong> no recorte de recuperação.</li>
-              <li><strong>Validação de homologação (dados simulados):</strong> o cenário normal gerou <strong>zero destinatários</strong> na fila; o cenário crítico simulado (<strong>18 HTTP 400 em 20 chamadas = 90%</strong>) disparou e entregou o alerta (também homologado no encaminhamento central). A medição de latência ponta a ponta em incidente real de produção ainda não foi registrada.</li>
-            </ul>
-          </div>
-
-          <div class="gains-box">
-            <div class="gains-header">
-              <h3 class="gains-title">Ganhos para a operação e o negócio</h3>
-              <span class="badge badge--positive">Atuação proativa e consultiva</span>
-            </div>
-            <div class="gains-grid">
-              <div class="gain-item">
-                <h4>Mais confiança na operação de WhatsApp</h4>
-                <p>
-                  Elimina o ponto cego de falhas HTTP 400 mascaradas como <code>Warning</code> no
-                  histórico das jornadas, dando segurança contínua sobre a saúde da integração.
-                </p>
-              </div>
-              <div class="gain-item">
-                <h4>Postura proativa junto ao cliente</h4>
-                <p>
-                  O time deixa de depender do cliente acionar a consultoria reclamando que os
-                  disparos não chegaram — o alerta sinaliza a anomalia internamente antes.
-                </p>
-              </div>
-              <div class="gain-item">
-                <h4>Acionamento rápido de infraestrutura</h4>
-                <p>
-                  Com unidade, jornada, versão, janela e taxa de erro já consolidados no e-mail, o
-                  time age direto no problema e aciona a Infraestrutura ou responsáveis sem perder tempo.
-                </p>
-              </div>
-              <div class="gain-item">
-                <h4>Alertas limpos sem ruído operacional</h4>
-                <p>
-                  A supressão de avisos repetidos enquanto o incidente segue aberto evita fadiga de
-                  notificações e reabilita o alerta apenas após duas janelas saudáveis consecutivas.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
         <nav class="case-pager" aria-label="Navegação entre cases">
           <a class="pager-link" href="02-faixas-engajamento.html">
             <span class="pager-dir">← Case anterior</span>
             <span class="pager-name">02 · Faixas de engajamento multicanal</span>
           </a>
-          <a class="btn btn--secondary btn--sm" href="../index.html#matriz">Ver matriz</a>
+          <a class="btn btn--secondary btn--sm" href="../index.html#matriz">Ver competências</a>
           <a class="pager-link pager-link--next" href="04-grupo-controle-convite.html">
             <span class="pager-dir">Próximo case →</span>
             <span class="pager-name">04 · Grupo controle em 12 BUs</span>
